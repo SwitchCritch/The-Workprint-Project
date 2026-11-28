@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "aladdin-1992-35mm",
+    "title": "Aladdin",
+    "year": 1992,
+    "category": "35mm",
+    "version": "35mm",
+    "runtime": "",
+    "format": "1080p",
+    "quality": 5,
+    "notes": "Audio: Dolby Stereo.",
+    "added": "2026-11-28"
+  }
+]
