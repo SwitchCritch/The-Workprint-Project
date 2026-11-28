@@ -1,5 +1,554 @@
 [
   {
+    "id": "looney-tunes-bugs-daffy-the-wartime-cartoons-1989-laserdisc",
+    "title": "Looney Tunes: Bugs & Daffy – The Wartime Cartoons",
+    "year": 1989,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,640,526 KB",
+    "runtime": "01:28:45",
+    "notes": ""
+  },
+  {
+    "id": "mallrats-1995-laserdisc",
+    "title": "Mallrats",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,811,947 KB",
+    "runtime": "01:36:38",
+    "notes": ""
+  },
+  {
+    "id": "mary-shelley-s-frankenstein-1994-laserdisc-mp4",
+    "title": "Mary Shelley's Frankenstein",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "AVC encode",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,529,292 KB",
+    "runtime": "02:07:48",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "1,995,514 KB",
+        "runtime": "01:44:04",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "533,778 KB",
+        "runtime": "00:23:44",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "mary-shelley-s-frankenstein-1994-laserdisc-mkv",
+    "title": "Mary Shelley's Frankenstein",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "x265 encode",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,309,406 KB",
+    "runtime": "02:03:37",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "2,748,385 KB",
+        "runtime": "01:42:42",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "561,021 KB",
+        "runtime": "00:20:55",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
+    "id": "michael-jackson-s-ghosts-1997-laserdisc",
+    "title": "Michael Jackson's Ghosts",
+    "year": 1997,
+    "category": "Laserdisc",
+    "version": "Subtitled; XviD",
+    "format": "AVI",
+    "resolution": "",
+    "audio": "",
+    "file_size": "358,694 KB",
+    "runtime": "00:39:34",
+    "notes": ""
+  },
+  {
+    "id": "misery-1990-laserdisc",
+    "title": "Misery",
+    "year": 1990,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "2,787,260 KB",
+    "runtime": "01:48:04",
+    "notes": ""
+  },
+  {
+    "id": "mr-mom-1983-laserdisc",
+    "title": "Mr. Mom",
+    "year": 1983,
+    "category": "Laserdisc",
+    "version": "AVC",
+    "format": "MP4",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,569,079 KB",
+    "runtime": "01:33:13",
+    "notes": ""
+  },
+  {
+    "id": "mrs-doubtfire-laserdisc",
+    "title": "Mrs. Doubtfire",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "Collector's Edition",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "7,171,157 KB",
+    "runtime": "04:06:10",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "2,900,245 KB",
+        "runtime": "01:41:34",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "2,095,058 KB",
+        "runtime": "01:05:38",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-3",
+        "label": "Disc 3",
+        "file_size": "2,175,854 KB",
+        "runtime": "01:18:58",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "muppet-treasure-island-1996-laserdisc",
+    "title": "Muppet Treasure Island",
+    "year": 1996,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,232,921 KB",
+    "runtime": "01:39:45",
+    "notes": ""
+  },
+  {
+    "id": "natural-born-killers-1994-laserdisc",
+    "title": "Natural Born Killers",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,591,252 KB",
+    "runtime": "02:03:14",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "1,742,822 KB",
+        "runtime": "01:31:06",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "848,430 KB",
+        "runtime": "00:32:08",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "outbreak-1995-laserdisc",
+    "title": "Outbreak",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,290,111 KB",
+    "runtime": "02:12:21",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "1,668,398 KB",
+        "runtime": "01:40:27",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "621,713 KB",
+        "runtime": "00:31:54",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "phantasm-1979-laserdisc",
+    "title": "Phantasm",
+    "year": 1979,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "4,656,202 KB",
+    "runtime": "03:02:33",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "1,484,867 KB",
+        "runtime": "01:31:13",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "3,171,335 KB",
+        "runtime": "01:31:20",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
+    "id": "planes-trains-and-automobiles-1987-laserdisc",
+    "title": "Planes, Trains and Automobiles",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "720p",
+    "audio": "",
+    "file_size": "1,655,090 KB",
+    "runtime": "01:33:39",
+    "notes": ""
+  },
+  {
+    "id": "pok-mon-the-first-movie-1998-laserdisc",
+    "title": "Pokémon: The First Movie",
+    "year": 1998,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,423,743 KB",
+    "runtime": "01:17:29",
+    "notes": ""
+  },
+  {
+    "id": "popeye-1980-laserdisc",
+    "title": "Popeye",
+    "year": 1980,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "5,015,565 KB",
+    "runtime": "01:55:57",
+    "notes": ""
+  },
+  {
+    "id": "porky-s-ii-the-next-day-laserdisc",
+    "title": "Porky's II: The Next Day",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "Separate recording",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "2,097,188 KB",
+    "runtime": "01:39:23",
+    "notes": ""
+  },
+  {
+    "id": "porky-s-1981-laserdisc",
+    "title": "Porky's",
+    "year": 1981,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "4,300,475 KB",
+    "runtime": "01:40:17",
+    "notes": ""
+  },
+  {
+    "id": "porky-s-ii-the-next-day-1983-laserdisc",
+    "title": "Porky's II: The Next Day",
+    "year": 1983,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "5,420,637 KB",
+    "runtime": "01:39:48",
+    "notes": ""
+  },
+  {
+    "id": "porky-s-revenge-1985-laserdisc",
+    "title": "Porky's Revenge",
+    "year": 1985,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "4,842,734 KB",
+    "runtime": "01:34:27",
+    "notes": ""
+  },
+  {
+    "id": "purple-people-eater-laserdisc",
+    "title": "Purple People Eater",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "x264",
+    "format": "MP4",
+    "resolution": "",
+    "audio": "",
+    "file_size": "2,846,768 KB",
+    "runtime": "01:31:42",
+    "notes": ""
+  },
+  {
+    "id": "return-of-the-jedi-laserdisc",
+    "title": "Return of the Jedi",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "Japanese Laserdisc",
+    "format": "MKV",
+    "resolution": "1080p",
+    "audio": "PCM",
+    "file_size": "6,789,182 KB",
+    "runtime": "02:23:19",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "2,025,804 KB",
+        "runtime": "00:55:28",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "3,005,604 KB",
+        "runtime": "00:52:05",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-3",
+        "label": "Disc 3",
+        "file_size": "1,757,774 KB",
+        "runtime": "00:35:46",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
+    "id": "revenge-of-the-nerds-ii-nerds-in-paradise-laserdisc",
+    "title": "Revenge of the Nerds II: Nerds in Paradise",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "M4V",
+    "resolution": "",
+    "audio": "",
+    "file_size": "2,693,557 KB",
+    "runtime": "01:33:52",
+    "notes": ""
+  },
+  {
+    "id": "robocop-1987-laserdisc",
+    "title": "RoboCop",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "Criterion; AVC",
+    "format": "MKV",
+    "resolution": "720p",
+    "audio": "",
+    "file_size": "3,484,580 KB",
+    "runtime": "03:00:19",
+    "notes": ""
+  },
+  {
+    "id": "running-scared-1986-laserdisc",
+    "title": "Running Scared",
+    "year": 1986,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,527,093 KB",
+    "runtime": "01:50:28",
+    "notes": ""
+  },
+  {
+    "id": "scream-2-1997-laserdisc",
+    "title": "Scream 2",
+    "year": 1997,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "AC3",
+    "file_size": "3,380,716 KB",
+    "runtime": "02:00:45",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "2,394,947 KB",
+        "runtime": "01:23:39",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "985,769 KB",
+        "runtime": "00:37:06",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
+    "id": "scream-1996-laserdisc",
+    "title": "Scream",
+    "year": 1996,
+    "category": "Laserdisc",
+    "version": "Director's Cut; x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "AC3",
+    "file_size": "2,576,146 KB",
+    "runtime": "01:51:20",
+    "notes": ""
+  },
+  {
+    "id": "scream-laserdisc",
+    "title": "Scream",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "Director's Cut; AVC",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,314,341 KB",
+    "runtime": "01:52:29",
+    "notes": ""
+  },
+  {
+    "id": "scrooged-1988-laserdisc",
+    "title": "Scrooged",
+    "year": 1988,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,992,189 KB",
+    "runtime": "01:41:56",
+    "notes": ""
+  },
+  {
+    "id": "se7en-1995-laserdisc",
+    "title": "Se7en",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Criterion; x264",
+    "format": "MKV",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "3,391,434 KB",
+    "runtime": "01:43:02",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "853,285 KB",
+        "runtime": "00:26:10",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "807,294 KB",
+        "runtime": "00:24:10",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-3",
+        "label": "Disc 3",
+        "file_size": "936,143 KB",
+        "runtime": "00:27:42",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-4",
+        "label": "Disc 4",
+        "file_size": "794,712 KB",
+        "runtime": "00:25:00",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
     "id": "f-x-2-the-deadly-art-of-illusion-1991-laserdisc",
     "title": "F/X 2: The Deadly Art of Illusion",
     "year": 1991,
