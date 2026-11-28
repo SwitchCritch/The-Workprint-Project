@@ -1,5 +1,279 @@
 [
   {
+    "id": "short-circuit-1986-laserdisc",
+    "title": "Short Circuit",
+    "year": 1986,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "4,196,096 KB",
+    "runtime": "01:39:50",
+    "notes": ""
+  },
+  {
+    "id": "silver-bullet-1985-laserdisc",
+    "title": "Silver Bullet",
+    "year": 1985,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "4,297,014 KB",
+    "runtime": "01:36:17",
+    "notes": ""
+  },
+  {
+    "id": "sleeping-beauty-1959-laserdisc",
+    "title": "Sleeping Beauty",
+    "year": 1959,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,327,023 KB",
+    "runtime": "01:33:43",
+    "notes": ""
+  },
+  {
+    "id": "sleepless-in-seattle-1993-laserdisc",
+    "title": "Sleepless in Seattle",
+    "year": 1993,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,458,948 KB",
+    "runtime": "01:46:48",
+    "notes": ""
+  },
+  {
+    "id": "sneakers-1992-laserdisc",
+    "title": "Sneakers",
+    "year": 1992,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "3,995,778 KB",
+    "runtime": "02:06:30",
+    "notes": ""
+  },
+  {
+    "id": "sniper-1993-laserdisc",
+    "title": "Sniper",
+    "year": 1993,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,790,309 KB",
+    "runtime": "01:40:42",
+    "notes": ""
+  },
+  {
+    "id": "spaceballs-1987-laserdisc",
+    "title": "Spaceballs",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,857,708 KB",
+    "runtime": "01:38:40",
+    "notes": ""
+  },
+  {
+    "id": "spawn-1997-laserdisc",
+    "title": "Spawn",
+    "year": 1997,
+    "category": "Laserdisc",
+    "version": "Director's Cut",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,915,668 KB",
+    "runtime": "01:54:37",
+    "notes": ""
+  },
+  {
+    "id": "stakeout-1987-laserdisc",
+    "title": "Stakeout",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,390,996 KB",
+    "runtime": "02:01:27",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "1,591,772 KB",
+        "runtime": "01:19:51",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "799,224 KB",
+        "runtime": "00:41:36",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "star-wars-trilogy-special-edition-1997-laserdisc",
+    "title": "Star Wars Trilogy: Special Edition",
+    "year": 1997,
+    "category": "Laserdisc",
+    "version": "Special Edition",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "6,597,678 KB",
+    "runtime": "07:12:09",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "1,407,999 KB",
+        "runtime": "01:44:46",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "1,292,672 KB",
+        "runtime": "01:17:35",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-3",
+        "label": "Disc 3",
+        "file_size": "942,864 KB",
+        "runtime": "01:20:05",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-4",
+        "label": "Disc 4",
+        "file_size": "1,806,144 KB",
+        "runtime": "01:50:49",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-5",
+        "label": "Disc 5",
+        "file_size": "1,147,999 KB",
+        "runtime": "00:58:54",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "starman-1984-laserdisc",
+    "title": "Starman",
+    "year": 1984,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,706,508 KB",
+    "runtime": "01:56:26",
+    "notes": ""
+  },
+  {
+    "id": "supergirl-1984-laserdisc",
+    "title": "Supergirl",
+    "year": 1984,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "4,199,075 KB",
+    "runtime": "01:45:39",
+    "notes": ""
+  },
+  {
+    "id": "superman-1978-laserdisc",
+    "title": "Superman",
+    "year": 1978,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "5,917,035 KB",
+    "runtime": "02:23:57",
+    "notes": ""
+  },
+  {
+    "id": "superman-ii-1981-laserdisc",
+    "title": "Superman II",
+    "year": 1981,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "6,093,464 KB",
+    "runtime": "02:08:01",
+    "notes": ""
+  },
+  {
+    "id": "superman-iii-1983-laserdisc",
+    "title": "Superman III",
+    "year": 1983,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "8,085,464 KB",
+    "runtime": "02:05:30",
+    "notes": ""
+  },
+  {
+    "id": "superman-iv-the-quest-for-peace-1987-laserdisc",
+    "title": "Superman IV: The Quest for Peace",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "4,155,572 KB",
+    "runtime": "01:30:18",
+    "notes": ""
+  },
+  {
+    "id": "sweet-home-laserdisc",
+    "title": "Sweet Home",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,221,731 KB",
+    "runtime": "01:41:26",
+    "notes": ""
+  },
+  {
     "id": "looney-tunes-bugs-daffy-the-wartime-cartoons-1989-laserdisc",
     "title": "Looney Tunes: Bugs & Daffy – The Wartime Cartoons",
     "year": 1989,
@@ -514,8 +788,8 @@
     "format": "MKV",
     "resolution": "1080p",
     "audio": "",
-    "file_size": "3,391,434 KB",
-    "runtime": "01:43:02",
+    "file_size": "6,508,469 KB",
+    "runtime": "04:43:23",
     "notes": "Combined size and running time of listed discs.",
     "discs": [
       {
@@ -544,6 +818,27 @@
         "label": "Disc 4",
         "file_size": "794,712 KB",
         "runtime": "00:25:00",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-5",
+        "label": "Disc 5",
+        "file_size": "1,440,900 KB",
+        "runtime": "00:28:27",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-6",
+        "label": "Disc 6",
+        "file_size": "1,114,965 KB",
+        "runtime": "01:51:16",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-7",
+        "label": "Disc 7",
+        "file_size": "561,170 KB",
+        "runtime": "00:40:38",
         "format": "MKV"
       }
     ]
