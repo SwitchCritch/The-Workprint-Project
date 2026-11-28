@@ -1,5 +1,548 @@
 [
   {
+    "id": "f-x-2-the-deadly-art-of-illusion-1991-laserdisc",
+    "title": "F/X 2: The Deadly Art of Illusion",
+    "year": 1991,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "4,523,876 KB",
+    "runtime": "01:49:50",
+    "notes": ""
+  },
+  {
+    "id": "f-x-laserdisc",
+    "title": "F/X",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,980,102 KB",
+    "runtime": "01:50:18",
+    "notes": ""
+  },
+  {
+    "id": "get-shorty-1995-laserdisc",
+    "title": "Get Shorty",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,707,358 KB",
+    "runtime": "01:53:51",
+    "notes": ""
+  },
+  {
+    "id": "ghostbusters-ii-1989-laserdisc-mp4",
+    "title": "Ghostbusters II",
+    "year": 1989,
+    "category": "Laserdisc",
+    "version": "AVC encode",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "5,111,866 KB",
+    "runtime": "01:48:29",
+    "notes": ""
+  },
+  {
+    "id": "ghostbusters-1984-laserdisc-mp4",
+    "title": "Ghostbusters",
+    "year": 1984,
+    "category": "Laserdisc",
+    "version": "AVC encode",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "4,382,340 KB",
+    "runtime": "01:45:34",
+    "notes": ""
+  },
+  {
+    "id": "ghostbusters-1984-laserdisc-mkv",
+    "title": "Ghostbusters",
+    "year": 1984,
+    "category": "Laserdisc",
+    "version": "Criterion; x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,404,532 KB",
+    "runtime": "01:49:27",
+    "notes": "Combined size and running time include bonus material.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "3,249,798 KB",
+        "runtime": "01:45:25",
+        "format": "MKV"
+      },
+      {
+        "id": "bonus",
+        "label": "Bonus",
+        "file_size": "154,734 KB",
+        "runtime": "00:04:02",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
+    "id": "ghostbusters-ii-1989-laserdisc-mkv",
+    "title": "Ghostbusters II",
+    "year": 1989,
+    "category": "Laserdisc",
+    "version": "x265 encode",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,689,085 KB",
+    "runtime": "01:48:35",
+    "notes": ""
+  },
+  {
+    "id": "goldeneye-1995-laserdisc",
+    "title": "GoldenEye",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "5,385,377 KB",
+    "runtime": "03:22:30",
+    "notes": "",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "2,732,272 KB",
+        "runtime": "01:58:48",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "2,653,105 KB",
+        "runtime": "01:23:42",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "grumpier-old-men-1995-laserdisc",
+    "title": "Grumpier Old Men",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,190,050 KB",
+    "runtime": "01:42:46",
+    "notes": ""
+  },
+  {
+    "id": "grumpy-old-men-1993-laserdisc",
+    "title": "Grumpy Old Men",
+    "year": 1993,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,560,069 KB",
+    "runtime": "01:44:48",
+    "notes": ""
+  },
+  {
+    "id": "guarding-tess-1994-laserdisc",
+    "title": "Guarding Tess",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,449,760 KB",
+    "runtime": "01:37:13",
+    "notes": ""
+  },
+  {
+    "id": "hackers-1995-laserdisc",
+    "title": "Hackers",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "4,248,769 KB",
+    "runtime": "01:48:36",
+    "notes": ""
+  },
+  {
+    "id": "halloween-1978-laserdisc",
+    "title": "Halloween",
+    "year": 1978,
+    "category": "Laserdisc",
+    "version": "Criterion; x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "2,872,044 KB",
+    "runtime": "",
+    "notes": "Two NBC side files have no duration shown; combined runtime not recorded.",
+    "discs": [
+      {
+        "id": "disc-1-side-1-nbc",
+        "label": "Disc 1 Side 1 NBC",
+        "file_size": "161,298 KB",
+        "runtime": "",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-1-side-1",
+        "label": "Disc 1 Side 1",
+        "file_size": "447,060 KB",
+        "runtime": "00:20:09",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-1-side-2-nbc",
+        "label": "Disc 1 Side 2 NBC",
+        "file_size": "86,807 KB",
+        "runtime": "",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-1-side-2",
+        "label": "Disc 1 Side 2",
+        "file_size": "680,026 KB",
+        "runtime": "00:25:48",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-2-bonus",
+        "label": "Disc 2 Bonus",
+        "file_size": "632,552 KB",
+        "runtime": "00:35:42",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-2-sides-3-4",
+        "label": "Disc 2 Sides 3-4",
+        "file_size": "864,301 KB",
+        "runtime": "00:45:38",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
+    "id": "harlem-knights-1989-laserdisc",
+    "title": "Harlem Knights",
+    "year": 1989,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,705,079 KB",
+    "runtime": "01:57:11",
+    "notes": ""
+  },
+  {
+    "id": "harley-davidson-and-the-marlboro-man-1991-laserdisc",
+    "title": "Harley Davidson and the Marlboro Man",
+    "year": 1991,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,470,902 KB",
+    "runtime": "01:41:58",
+    "notes": ""
+  },
+  {
+    "id": "highlander-laserdisc",
+    "title": "Highlander",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "10th Anniversary",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "4,499,364 KB",
+    "runtime": "02:31:25",
+    "notes": "",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "3,866,108 KB",
+        "runtime": "01:58:12",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "633,256 KB",
+        "runtime": "00:33:13",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "hocus-pocus-1993-laserdisc",
+    "title": "Hocus Pocus",
+    "year": 1993,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,199,838 KB",
+    "runtime": "01:36:37",
+    "notes": ""
+  },
+  {
+    "id": "home-alone-1990-laserdisc",
+    "title": "Home Alone",
+    "year": 1990,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "4,019,761 KB",
+    "runtime": "01:45:17",
+    "notes": ""
+  },
+  {
+    "id": "honey-i-shrunk-the-kids-1989-laserdisc",
+    "title": "Honey, I Shrunk the Kids",
+    "year": 1989,
+    "category": "Laserdisc",
+    "version": "Fullscreen Laserdisc RF capture; AVC",
+    "format": "MKV",
+    "resolution": "480p",
+    "audio": "AAC 2.0",
+    "file_size": "4,051,770 KB",
+    "runtime": "01:42:46",
+    "notes": ""
+  },
+  {
+    "id": "hong-kong-97-laserdisc",
+    "title": "Hong Kong '97",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "Laserdisc Edition",
+    "format": "MP4",
+    "resolution": "",
+    "audio": "",
+    "file_size": "1,067,447 KB",
+    "runtime": "01:30:44",
+    "notes": ""
+  },
+  {
+    "id": "hope-and-glory-1987-laserdisc",
+    "title": "Hope and Glory",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "5,101,803 KB",
+    "runtime": "01:53:58",
+    "notes": ""
+  },
+  {
+    "id": "immortal-combat-1994-laserdisc",
+    "title": "Immortal Combat",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,766,529 KB",
+    "runtime": "01:45:44",
+    "notes": ""
+  },
+  {
+    "id": "interview-with-the-vampire-1994-laserdisc",
+    "title": "Interview with the Vampire",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "AC3",
+    "file_size": "2,738,725 KB",
+    "runtime": "02:03:56",
+    "notes": "",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "2,046,140 KB",
+        "runtime": "01:34:12",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "692,585 KB",
+        "runtime": "00:29:44",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
+    "id": "jason-and-the-argonauts-1963-laserdisc",
+    "title": "Jason and the Argonauts",
+    "year": 1963,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "1,919,297 KB",
+    "runtime": "01:40:13",
+    "notes": ""
+  },
+  {
+    "id": "judge-dredd-1995-laserdisc",
+    "title": "Judge Dredd",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,675,365 KB",
+    "runtime": "01:37:50",
+    "notes": ""
+  },
+  {
+    "id": "junior-1994-laserdisc",
+    "title": "Junior",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,632,821 KB",
+    "runtime": "01:51:14",
+    "notes": ""
+  },
+  {
+    "id": "jurassic-park-1993-laserdisc",
+    "title": "Jurassic Park",
+    "year": 1993,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "3,202,428 KB",
+    "runtime": "02:07:48",
+    "notes": "",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "2,402,519 KB",
+        "runtime": "01:33:29",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "799,909 KB",
+        "runtime": "00:34:19",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "lethal-weapon-2-1989-laserdisc",
+    "title": "Lethal Weapon 2",
+    "year": 1989,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,760,663 KB",
+    "runtime": "01:54:50",
+    "notes": ""
+  },
+  {
+    "id": "lethal-weapon-3-1992-laserdisc",
+    "title": "Lethal Weapon 3",
+    "year": 1992,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,478,127 KB",
+    "runtime": "01:58:34",
+    "notes": ""
+  },
+  {
+    "id": "lethal-weapon-4-1998-laserdisc",
+    "title": "Lethal Weapon 4",
+    "year": 1998,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "3,104,798 KB",
+    "runtime": "02:51:58",
+    "notes": "",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "1,981,418 KB",
+        "runtime": "01:54:48",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "1,123,380 KB",
+        "runtime": "00:57:10",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "lethal-weapon-1987-laserdisc",
+    "title": "Lethal Weapon",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,964,546 KB",
+    "runtime": "01:50:05",
+    "notes": ""
+  },
+  {
     "id": "batman-returns-1992-laserdisc",
     "title": "Batman Returns",
     "year": 1992,
