@@ -1,5 +1,436 @@
 [
   {
+    "id": "the-relic-1997-laserdisc",
+    "title": "The Relic",
+    "year": 1997,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,007,593 KB",
+    "runtime": "01:51:30",
+    "notes": ""
+  },
+  {
+    "id": "the-rock-1996-laserdisc",
+    "title": "The Rock",
+    "year": 1996,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,044,740 KB",
+    "runtime": "02:20:55",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "1,453,025 KB",
+        "runtime": "01:45:15",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "591,715 KB",
+        "runtime": "00:35:40",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "the-seventh-sign-1988-laserdisc",
+    "title": "The Seventh Sign",
+    "year": 1988,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "2,624,995 KB",
+    "runtime": "01:37:23",
+    "notes": ""
+  },
+  {
+    "id": "the-silence-of-the-lambs-1991-laserdisc",
+    "title": "The Silence of the Lambs",
+    "year": 1991,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "4,390,601 KB",
+    "runtime": "02:00:07",
+    "notes": ""
+  },
+  {
+    "id": "the-usual-suspects-1995-laserdisc",
+    "title": "The Usual Suspects",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Deluxe Edition",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,285,701 KB",
+    "runtime": "01:46:09",
+    "notes": ""
+  },
+  {
+    "id": "the-witches-of-eastwick-1987-laserdisc",
+    "title": "The Witches of Eastwick",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "4,797,835 KB",
+    "runtime": "02:00:17",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "3,244,588 KB",
+        "runtime": "01:24:17",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "1,553,247 KB",
+        "runtime": "00:36:00",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
+    "id": "they-live-1988-laserdisc-mkv",
+    "title": "They Live",
+    "year": 1988,
+    "category": "Laserdisc",
+    "version": "Separate LD recording",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "4,122,205 KB",
+    "runtime": "01:31:18",
+    "notes": ""
+  },
+  {
+    "id": "they-live-1988-laserdisc-mp4",
+    "title": "They Live",
+    "year": 1988,
+    "category": "Laserdisc",
+    "version": "AVC encode",
+    "format": "MP4",
+    "resolution": "",
+    "audio": "",
+    "file_size": "2,714,002 KB",
+    "runtime": "01:35:37",
+    "notes": ""
+  },
+  {
+    "id": "total-recall-1990-laserdisc",
+    "title": "Total Recall",
+    "year": 1990,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,982,702 KB",
+    "runtime": "01:54:32",
+    "notes": ""
+  },
+  {
+    "id": "tremors-2-1996-laserdisc",
+    "title": "Tremors 2",
+    "year": 1996,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,874,627 KB",
+    "runtime": "01:39:58",
+    "notes": ""
+  },
+  {
+    "id": "tremors-1990-laserdisc",
+    "title": "Tremors",
+    "year": 1990,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "4,648,186 KB",
+    "runtime": "01:37:11",
+    "notes": ""
+  },
+  {
+    "id": "tron-1982-laserdisc",
+    "title": "Tron",
+    "year": 1982,
+    "category": "Laserdisc",
+    "version": "Archive Collection Box Set",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "3,393,748 KB",
+    "runtime": "03:38:42",
+    "notes": "Combined size and running time include bonus material.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "877,689 KB",
+        "runtime": "00:49:31",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "895,546 KB",
+        "runtime": "00:49:24",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-3-bonus",
+        "label": "Disc 3 Bonus",
+        "file_size": "1,620,513 KB",
+        "runtime": "01:59:47",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "twin-peaks-pilot-1989-laserdisc",
+    "title": "Twin Peaks: Pilot",
+    "year": 1989,
+    "category": "Laserdisc",
+    "version": "European Cut",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,618,731 KB",
+    "runtime": "01:54:18",
+    "notes": ""
+  },
+  {
+    "id": "unforgiven-1992-laserdisc",
+    "title": "Unforgiven",
+    "year": 1992,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,930,461 KB",
+    "runtime": "02:14:05",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "1,525,464 KB",
+        "runtime": "01:45:08",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "404,997 KB",
+        "runtime": "00:28:57",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "v-i-warshawski-1991-laserdisc",
+    "title": "V.I. Warshawski",
+    "year": 1991,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,934,829 KB",
+    "runtime": "01:30:23",
+    "notes": ""
+  },
+  {
+    "id": "voltron-planet-doom-1984-laserdisc",
+    "title": "Voltron: Planet Doom",
+    "year": 1984,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,195,355 KB",
+    "runtime": "01:28:27",
+    "notes": ""
+  },
+  {
+    "id": "wes-craven-s-new-nightmare-1994-laserdisc",
+    "title": "Wes Craven's New Nightmare",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "Special Edition",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,714,262 KB",
+    "runtime": "02:01:14",
+    "notes": ""
+  },
+  {
+    "id": "when-harry-met-sally-1989-laserdisc",
+    "title": "When Harry Met Sally",
+    "year": 1989,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,666,488 KB",
+    "runtime": "01:36:28",
+    "notes": ""
+  },
+  {
+    "id": "who-framed-roger-rabbit-1988-laserdisc",
+    "title": "Who Framed Roger Rabbit",
+    "year": 1988,
+    "category": "Laserdisc",
+    "version": "Uncut",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "4,249,503 KB",
+    "runtime": "01:44:19",
+    "notes": ""
+  },
+  {
+    "id": "willow-1988-laserdisc",
+    "title": "Willow",
+    "year": 1988,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,072,199 KB",
+    "runtime": "02:09:38",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "1,588,114 KB",
+        "runtime": "01:42:50",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "484,085 KB",
+        "runtime": "00:26:48",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "wolf-1994-laserdisc",
+    "title": "Wolf",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "3,051,132 KB",
+    "runtime": "02:09:58",
+    "notes": "Combined size and running time of listed discs.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "2,548,958 KB",
+        "runtime": "01:46:34",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "502,174 KB",
+        "runtime": "00:23:24",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "young-frankenstein-1974-laserdisc",
+    "title": "Young Frankenstein",
+    "year": 1974,
+    "category": "Laserdisc",
+    "version": "Special Edition; x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "6,574,491 KB",
+    "runtime": "03:26:10",
+    "notes": "Combined size and running time include bonus material.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "3,278,021 KB",
+        "runtime": "01:46:03",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-2-extras",
+        "label": "Disc 2 Extras",
+        "file_size": "3,296,470 KB",
+        "runtime": "01:40:07",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
+    "id": "young-sherlock-holmes-1985-laserdisc",
+    "title": "Young Sherlock Holmes",
+    "year": 1985,
+    "category": "Laserdisc",
+    "version": "AVC",
+    "format": "MP4",
+    "resolution": "",
+    "audio": "",
+    "file_size": "1,701,670 KB",
+    "runtime": "01:50:52",
+    "notes": ""
+  },
+  {
+    "id": "zombi-holocaust-laserdisc",
+    "title": "Zombi Holocaust",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "1,424,557 KB",
+    "runtime": "01:46:07",
+    "notes": ""
+  },
+  {
     "id": "texas-chainsaw-massacre-3-laserdisc",
     "title": "Texas Chainsaw Massacre 3",
     "year": null,
