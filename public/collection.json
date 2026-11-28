@@ -6,9 +6,11 @@
     "category": "35mm",
     "version": "35mm",
     "runtime": "",
-    "format": "1080p",
+    "format": "",
     "quality": 5,
-    "notes": "Audio: Dolby Stereo.",
-    "added": "2026-11-28"
+    "notes": "",
+    "added": "2026-11-28",
+    "resolution": "1080p",
+    "audio": "Dolby Stereo"
   }
 ]
