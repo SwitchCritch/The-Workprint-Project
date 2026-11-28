@@ -1,5 +1,551 @@
 [
   {
+    "id": "texas-chainsaw-massacre-3-laserdisc",
+    "title": "Texas Chainsaw Massacre 3",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "1,539,843 KB",
+    "runtime": "01:48:48",
+    "notes": ""
+  },
+  {
+    "id": "the-wizard-of-speed-and-time-1988-laserdisc",
+    "title": "The Wizard of Speed and Time",
+    "year": 1988,
+    "category": "Laserdisc",
+    "version": "English",
+    "format": "MP4",
+    "resolution": "480p",
+    "audio": "",
+    "file_size": "489,754 KB",
+    "runtime": "01:35:04",
+    "notes": ""
+  },
+  {
+    "id": "the-abyss-1989-laserdisc",
+    "title": "The Abyss",
+    "year": 1989,
+    "category": "Laserdisc",
+    "version": "Special Edition",
+    "format": "MP4",
+    "resolution": "",
+    "audio": "",
+    "file_size": "9,307,842 KB",
+    "runtime": "08:39:16",
+    "notes": "Combined size and running time include bonus material.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "3,092,124 KB",
+        "runtime": "02:54:45",
+        "format": "MP4"
+      },
+      {
+        "id": "bonus",
+        "label": "Bonus",
+        "file_size": "6,215,718 KB",
+        "runtime": "05:44:31",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "the-addams-family-1991-laserdisc-mp4",
+    "title": "The Addams Family",
+    "year": 1991,
+    "category": "Laserdisc",
+    "version": "AVC encode",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,887,875 KB",
+    "runtime": "01:41:06",
+    "notes": ""
+  },
+  {
+    "id": "the-addams-family-1991-laserdisc-mkv",
+    "title": "The Addams Family",
+    "year": 1991,
+    "category": "Laserdisc",
+    "version": "x265 encode",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,314,962 KB",
+    "runtime": "01:39:52",
+    "notes": ""
+  },
+  {
+    "id": "the-adventures-of-buckaroo-banzai-across-the-8th-dimension-1984-laserdisc",
+    "title": "The Adventures of Buckaroo Banzai Across the 8th Dimension",
+    "year": 1984,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,459,598 KB",
+    "runtime": "01:44:26",
+    "notes": ""
+  },
+  {
+    "id": "the-american-president-1995-laserdisc",
+    "title": "The American President",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,952,698 KB",
+    "runtime": "01:55:27",
+    "notes": ""
+  },
+  {
+    "id": "the-best-little-whorehouse-in-texas-1982-laserdisc",
+    "title": "The Best Little Whorehouse in Texas",
+    "year": 1982,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,595,346 KB",
+    "runtime": "01:55:48",
+    "notes": ""
+  },
+  {
+    "id": "the-birdcage-1996-laserdisc",
+    "title": "The Birdcage",
+    "year": 1996,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,445,366 KB",
+    "runtime": "02:00:26",
+    "notes": ""
+  },
+  {
+    "id": "the-body-snatcher-1945-laserdisc",
+    "title": "The Body Snatcher",
+    "year": 1945,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,094,204 KB",
+    "runtime": "01:20:12",
+    "notes": ""
+  },
+  {
+    "id": "the-crow-1994-laserdisc",
+    "title": "The Crow",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "2,732,537 KB",
+    "runtime": "01:42:07",
+    "notes": ""
+  },
+  {
+    "id": "the-devil-s-advocate-1997-laserdisc",
+    "title": "The Devil's Advocate",
+    "year": 1997,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "4,572,748 KB",
+    "runtime": "02:25:31",
+    "notes": ""
+  },
+  {
+    "id": "the-empire-strikes-back-laserdisc",
+    "title": "The Empire Strikes Back",
+    "year": null,
+    "category": "Laserdisc",
+    "version": "Japanese Laserdisc",
+    "format": "MKV",
+    "resolution": "1080p",
+    "audio": "PCM",
+    "file_size": "5,762,272 KB",
+    "runtime": "02:08:51",
+    "notes": "Combined size and running time of listed files.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "2,343,326 KB",
+        "runtime": "00:52:05",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "2,052,665 KB",
+        "runtime": "00:49:56",
+        "format": "MKV"
+      },
+      {
+        "id": "disc-3",
+        "label": "Disc 3",
+        "file_size": "1,366,281 KB",
+        "runtime": "00:26:50",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
+    "id": "the-evil-dead-1981-laserdisc",
+    "title": "The Evil Dead",
+    "year": 1981,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "AC3",
+    "file_size": "3,110,412 KB",
+    "runtime": "01:28:44",
+    "notes": ""
+  },
+  {
+    "id": "the-fifth-element-1997-laserdisc",
+    "title": "The Fifth Element",
+    "year": 1997,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,868,726 KB",
+    "runtime": "02:09:31",
+    "notes": "Combined size and running time of listed files.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "1,469,702 KB",
+        "runtime": "01:42:46",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "399,024 KB",
+        "runtime": "00:26:45",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "the-first-power-1990-laserdisc-mp4",
+    "title": "The First Power",
+    "year": 1990,
+    "category": "Laserdisc",
+    "version": "AVC encode",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,644,697 KB",
+    "runtime": "01:40:03",
+    "notes": ""
+  },
+  {
+    "id": "the-first-power-1990-laserdisc-mkv",
+    "title": "The First Power",
+    "year": 1990,
+    "category": "Laserdisc",
+    "version": "x265 encode",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,890,119 KB",
+    "runtime": "01:39:54",
+    "notes": ""
+  },
+  {
+    "id": "the-french-connection-1971-laserdisc",
+    "title": "The French Connection",
+    "year": 1971,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,544,381 KB",
+    "runtime": "01:46:04",
+    "notes": ""
+  },
+  {
+    "id": "the-frighteners-1996-laserdisc",
+    "title": "The Frighteners",
+    "year": 1996,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,337,573 KB",
+    "runtime": "01:50:14",
+    "notes": ""
+  },
+  {
+    "id": "the-good-son-1993-laserdisc",
+    "title": "The Good Son",
+    "year": 1993,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,710,997 KB",
+    "runtime": "01:29:36",
+    "notes": ""
+  },
+  {
+    "id": "the-ice-pirates-1984-laserdisc",
+    "title": "The Ice Pirates",
+    "year": 1984,
+    "category": "Laserdisc",
+    "version": "AVC",
+    "format": "MP4",
+    "resolution": "",
+    "audio": "",
+    "file_size": "2,361,195 KB",
+    "runtime": "01:36:16",
+    "notes": ""
+  },
+  {
+    "id": "the-lawnmower-man-1992-laserdisc",
+    "title": "The Lawnmower Man",
+    "year": 1992,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "3,382,982 KB",
+    "runtime": "02:23:15",
+    "notes": "Combined size and running time of listed files.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "2,624,618 KB",
+        "runtime": "01:58:08",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "758,364 KB",
+        "runtime": "00:25:07",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "the-lion-king-1994-laserdisc",
+    "title": "The Lion King",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,744,742 KB",
+    "runtime": "01:30:07",
+    "notes": ""
+  },
+  {
+    "id": "the-lost-boys-1987-laserdisc",
+    "title": "The Lost Boys",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "4,115,952 KB",
+    "runtime": "01:39:34",
+    "notes": ""
+  },
+  {
+    "id": "the-lost-world-jurassic-park-1997-laserdisc",
+    "title": "The Lost World: Jurassic Park",
+    "year": 1997,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "3,464,179 KB",
+    "runtime": "02:19:10",
+    "notes": "Combined size and running time of listed files.",
+    "discs": [
+      {
+        "id": "disc-1",
+        "label": "Disc 1",
+        "file_size": "2,399,267 KB",
+        "runtime": "01:34:20",
+        "format": "MP4"
+      },
+      {
+        "id": "disc-2",
+        "label": "Disc 2",
+        "file_size": "1,064,912 KB",
+        "runtime": "00:44:50",
+        "format": "MP4"
+      }
+    ]
+  },
+  {
+    "id": "the-making-of-robocop-1987-laserdisc",
+    "title": "The Making of RoboCop",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "HCL-5004; NTSC; Japanese Laserdisc",
+    "format": "MP4",
+    "resolution": "",
+    "audio": "",
+    "file_size": "557,701 KB",
+    "runtime": "00:33:47",
+    "notes": ""
+  },
+  {
+    "id": "the-mask-1994-laserdisc",
+    "title": "The Mask",
+    "year": 1994,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,789,016 KB",
+    "runtime": "01:43:30",
+    "notes": ""
+  },
+  {
+    "id": "the-matrix-1999-laserdisc",
+    "title": "The Matrix",
+    "year": 1999,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MKV",
+    "resolution": "1080p",
+    "audio": "AC3",
+    "file_size": "6,966,082 KB",
+    "runtime": "03:25:48",
+    "notes": "Combined size and running time of listed files.",
+    "discs": [
+      {
+        "id": "side-1",
+        "label": "Side 1",
+        "file_size": "1,257,140 KB",
+        "runtime": "00:56:49",
+        "format": "MKV"
+      },
+      {
+        "id": "side-2",
+        "label": "Side 2",
+        "file_size": "1,102,176 KB",
+        "runtime": "00:49:37",
+        "format": "MKV"
+      },
+      {
+        "id": "side-3",
+        "label": "Side 3",
+        "file_size": "2,563,373 KB",
+        "runtime": "00:58:06",
+        "format": "MKV"
+      },
+      {
+        "id": "side-4",
+        "label": "Side 4",
+        "file_size": "2,043,393 KB",
+        "runtime": "00:41:16",
+        "format": "MKV"
+      }
+    ]
+  },
+  {
+    "id": "the-mighty-quinn-1989-laserdisc",
+    "title": "The Mighty Quinn",
+    "year": 1989,
+    "category": "Laserdisc",
+    "version": "x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "3,942,486 KB",
+    "runtime": "01:40:45",
+    "notes": ""
+  },
+  {
+    "id": "the-monster-squad-1987-laserdisc",
+    "title": "The Monster Squad",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "Japanese Laserdisc; x265",
+    "format": "MKV",
+    "resolution": "",
+    "audio": "",
+    "file_size": "2,423,726 KB",
+    "runtime": "01:24:16",
+    "notes": ""
+  },
+  {
+    "id": "the-princess-bride-1987-laserdisc",
+    "title": "The Princess Bride",
+    "year": 1987,
+    "category": "Laserdisc",
+    "version": "Criterion",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,069,327 KB",
+    "runtime": "01:39:40",
+    "notes": ""
+  },
+  {
+    "id": "the-prophecy-1995-laserdisc",
+    "title": "The Prophecy",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "1,092,949 KB",
+    "runtime": "01:39:04",
+    "notes": ""
+  },
+  {
+    "id": "the-redemption-kickboxer-5-1995-laserdisc",
+    "title": "The Redemption: Kickboxer 5",
+    "year": 1995,
+    "category": "Laserdisc",
+    "version": "Laserdisc",
+    "format": "MP4",
+    "resolution": "1080p",
+    "audio": "",
+    "file_size": "2,229,553 KB",
+    "runtime": "01:29:17",
+    "notes": ""
+  },
+  {
     "id": "short-circuit-1986-laserdisc",
     "title": "Short Circuit",
     "year": 1986,
