@@ -1,5 +1,19 @@
 [
   {
+    "id": "wolfen-1981-tv-broadcast",
+    "title": "Wolfen",
+    "year": 1981,
+    "category": "TV Broadcasts",
+    "version": "USA Network; 24 June 1994",
+    "format": "MKV",
+    "file_size": "1.1 GB",
+    "runtime": "",
+    "resolution": "",
+    "audio": "",
+    "notes": "Broadcast date and channel as labelled in supplied filename.",
+    "added": "2026-11-30"
+  },
+  {
     "id": "return-of-the-living-dead-1985-tv-broadcast",
     "title": "Return of the Living Dead",
     "year": 1985,
