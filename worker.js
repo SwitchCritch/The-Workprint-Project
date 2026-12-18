@@ -436,7 +436,7 @@ el('test').onclick=()=>run(false);el('batch').onclick=()=>run(true);el('stop').o
 el('save').onclick=async()=>{busy(true);try{await publish();report('Published')}catch(e){report(e.message)}finally{busy(false)}};
 fetch(endpoint('list')).then(r=>r.json()).then(list=>{for(const f of list)el('choice').add(new Option([f.title,f.version].filter(Boolean).join(' · '),f.id));report(list.length+' entries awaiting previews')}).catch(()=>report('Cannot load film list'));
 </script><details><summary>Offline decoding</summary>
-<p>Export short video samples for offline frame extraction. Each pack contains up to eight pending sources. Keep samples private. Import only reviewed JPEG strips named with the matching film ID.</p>
+<p>Export extended video samples for offline frame extraction. Each pack contains up to eight pending sources. Keep samples private. Import only reviewed JPEG strips named with the matching film ID.</p>
 <label>First row <input type="number" id="row" min="1" value="1"></label>
 <button id="samples">Export samples</button>
 <label>Import JPEGs <input id="strips" type="file" multiple accept="image/jpeg"></label>
@@ -467,7 +467,7 @@ el('samples').onclick=async()=>{
      for(let p=2*m;p<finish;p+=4*m)await read(p,Math.min(p+4*m,finish)-1);
      break;
    }
-   for(const f of [.18,.41,.68,1]){
+   for(const f of [.11,.27,.36,.52,.59,.73,.82,1]){
      const pos=Math.max(0,Math.floor(f*size)-(f===1?4*m:0));
      if(pos>0)await read(pos,Math.min(size-1,pos+4*m-1));
    }
