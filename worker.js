@@ -435,4 +435,50 @@ inspect.onclick=async()=>{if(el('choice').disabled)return;const id=el('choice').
 el('test').onclick=()=>run(false);el('batch').onclick=()=>run(true);el('stop').onclick=()=>stop=true;
 el('save').onclick=async()=>{busy(true);try{await publish();report('Published')}catch(e){report(e.message)}finally{busy(false)}};
 fetch(endpoint('list')).then(r=>r.json()).then(list=>{for(const f of list)el('choice').add(new Option([f.title,f.version].filter(Boolean).join(' · '),f.id));report(list.length+' entries awaiting previews')}).catch(()=>report('Cannot load film list'));
+</script><details><summary>Offline decoding</summary>
+<p>Export short video samples for offline frame extraction. Each pack contains up to eight pending sources. Keep samples private. Import only reviewed JPEG strips named with the matching film ID.</p>
+<label>First row <input type="number" id="row" min="1" value="1"></label>
+<button id="samples">Export samples</button>
+<label>Import JPEGs <input id="strips" type="file" multiple accept="image/jpeg"></label>
+<button id="upload">Publish JPEGs</button></details>
+<script>
+el('samples').onclick=async()=>{
+ const first=Number(el('row').value)-1;
+ const list=Array.from(el('choice').options).slice(first,first+8);
+ const parts=[];el('samples').disabled=true;
+ try{
+ for(const o of list){
+ report('Sampling '+o.text);
+ const read=async(a,b)=>{
+   const res=await fetch(endpoint('video',o.value),{headers:{Range:'bytes='+a+'-'+b}});
+   if(res.status!==206)throw Error();
+   const size=Number(res.headers.get('Content-Range').split('/')[1]);
+   const buf=await res.arrayBuffer();
+   if(!size||buf.byteLength>b-a+1)throw Error();
+   parts.push(JSON.stringify([o.value,size,a,buf.byteLength])+String.fromCharCode(10),buf);
+   return size;
+ };
+ try{
+   const m=1048576,size=await read(0,2*m-1);
+   for(const f of [.18,.41,.68,1]){
+     const pos=Math.max(0,Math.floor(f*size)-(f===1?4*m:0));
+     if(pos>0)await read(pos,Math.min(size-1,pos+4*m-1));
+   }
+ }catch{}
+ }
+ const a=document.createElement('a');a.download='samples-'+(first+1)+'.bin';
+ a.href=URL.createObjectURL(new Blob(parts,{type:'application/octet-stream'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ report('Sample pack ready · '+parts.length/2+' ranges');
+ }finally{el('samples').disabled=false}
+};
+el('upload').onclick=async()=>{
+ const pending=new Set(Array.from(el('choice').options,o=>o.value));let count=0;
+ for(const file of el('strips').files){
+ const id=file.name.replace(/\.jpg$/i,'');
+ if(!pending.has(id)||file.type!=='image/jpeg')continue;
+ const res=await fetch(endpoint('save',id),{method:'POST',body:file});
+ if(res.ok)count++;
+ }
+ report(count+' JPEGs published')
+};
 </script>`;
