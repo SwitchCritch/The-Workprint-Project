@@ -313,23 +313,48 @@ async function stills(req,env,u){
    return Response.json(list.filter(f=>pending.has(f.id)).map(({id,title,version})=>({id,title,version})),{headers});
  }
  if(!safeId(id))return fail(400);
- if(action==='video'&&req.method==='GET'){
+ if((action==='video'||action==='inspect')&&req.method==='GET'){
+   const inspect=action==='inspect';
+   const info=[];
    const range=req.headers.get('Range')||'bytes=0-';
    if(!/^bytes=\d{1,15}-\d{0,15}$/.test(range))return fail(416);
    for(const link of await downloadOptions(env,id)){
-     if(!validUrl(link))continue;
-     const path=new URL(link).pathname;
+     if(!validUrl(link)){info.push('Unsupported link');continue}
+     let path=new URL(link).pathname;
+     const folder=path.match(/^\/d\/([a-zA-Z0-9]{8})\/?$/);
+     if(folder){
+       path='/api/filesystem/'+folder[1];
+       const stat=await fetch('https://pixeldrain.com'+path+'?stat',{redirect:'manual'});
+       if(!stat.ok){info.push('Folder HTTP '+stat.status);continue}
+       const meta=await stat.json();
+       if(Array.isArray(meta.children)){
+         const videos=meta.children.filter(x=>x.type==='file'&&/\.(mp4|mkv|mov|avi|webm|m4v|mpg|mpeg)$/i.test(x.name)&&!/[\\/\x00-\x1f]/.test(x.name));
+         if(videos.length!==1){info.push('Folder: '+videos.length+' videos');continue}
+         path+='/'+encodeURIComponent(videos[0].name);
+       }
+     }
      const file=path.match(/^\/u\/([a-zA-Z0-9]{8})\/?$/);
      if(!file&&!path.startsWith('/api/filesystem/'))continue;
      const src='https://pixeldrain.com'+(file?'/api/file/'+file[1]:path);
-     const res=await fetch(src,{headers:{Range:range},redirect:'manual'});
+     const res=await fetch(src,{headers:{Range:inspect?'bytes=0-4095':range},redirect:'manual'});
+     if(inspect){
+       const type=res.headers.get('Content-Type')?.split(';')[0]||'unknown';
+       let container='';
+       if(res.status===206&&Number(res.headers.get('Content-Length'))===4096){
+         const data=new Uint8Array(await res.arrayBuffer());
+         const head=Array.from(data.slice(0,4)).join(',');
+         container=({'26,69,223,163':'Matroska/WebM','82,73,70,70':'RIFF','80,75,3,4':'ZIP','82,97,114,33':'RAR'})[head]||'';
+       }else await res.body?.cancel();
+       info.push((file?'File':'Filesystem')+' HTTP '+res.status+' '+type+' '+container);
+       continue;
+     }
      if(res.status!==206||!res.headers.has('Content-Range')){await res.body?.cancel();continue}
      const mime=res.headers.get('Content-Type')?.split(';')[0];
      const h=new Headers({...headers,'Content-Type':/^video\/[a-z0-9.+-]+$/i.test(mime)?mime:'video/mp4','Accept-Ranges':'bytes','Content-Range':res.headers.get('Content-Range')});
      if(res.headers.has('Content-Length'))h.set('Content-Length',res.headers.get('Content-Length'));
      return new Response(res.body,{status:206,headers:h});
    }
-   return fail(404);
+   return inspect?Response.json(info,{headers}):fail(404);
  }
  if(action==='save'&&req.method==='POST'){
    if(req.headers.get('Origin')!==u.origin||req.headers.get('Content-Type')!=='image/jpeg')return fail(403);
@@ -401,6 +426,8 @@ async function run(all){
  report(all?count+' published · '+failed+' skipped':current?'Preview ready':'No preview captured');busy(false)
 }
 el('choice').onchange=()=>{current=null;c.hidden=true;busy(false)};
+const inspect=document.createElement('button');inspect.textContent='Check source';el('test').after(inspect);
+inspect.onclick=async()=>{if(el('choice').disabled)return;const id=el('choice').value;report('Checking video…');try{const r=await fetch(endpoint('inspect',id));report((await r.json()).join(' / ')||'No source')}catch{report('Source check failed')}};
 el('test').onclick=()=>run(false);el('batch').onclick=()=>run(true);el('stop').onclick=()=>stop=true;
 el('save').onclick=async()=>{busy(true);try{await publish();report('Published')}catch(e){report(e.message)}finally{busy(false)}};
 fetch(endpoint('list')).then(r=>r.json()).then(list=>{for(const f of list)el('choice').add(new Option([f.title,f.version].filter(Boolean).join(' · '),f.id));report(list.length+' entries awaiting previews')}).catch(()=>report('Cannot load film list'));
