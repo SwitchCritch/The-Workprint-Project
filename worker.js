@@ -456,10 +456,17 @@ el('samples').onclick=async()=>{
    const buf=await res.arrayBuffer();
    if(!size||buf.byteLength>b-a+1)throw Error();
    parts.push(JSON.stringify([o.value,size,a,buf.byteLength])+String.fromCharCode(10),buf);
-   return size;
+   return [size,buf];
  };
  try{
-   const m=1048576,size=await read(0,2*m-1);
+   const m=1048576,[size,head]=await read(0,2*m-1);
+   const bytes=new DataView(head);
+   for(let i=4;i<Math.min(512,head.byteLength-4);i++){
+     if(bytes.getUint32(i)!==0x6d6f6f76)continue;
+     const finish=Math.min(14*m,size,i-4+bytes.getUint32(i-4));
+     for(let p=2*m;p<finish;p+=4*m)await read(p,Math.min(p+4*m,finish)-1);
+     break;
+   }
    for(const f of [.18,.41,.68,1]){
      const pos=Math.max(0,Math.floor(f*size)-(f===1?4*m:0));
      if(pos>0)await read(pos,Math.min(size-1,pos+4*m-1));
