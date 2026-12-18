@@ -326,10 +326,18 @@ async function stills(req,env,u){
        path='/api/filesystem/'+folder[1];
        const stat=await fetch('https://pixeldrain.com'+path+'?stat',{redirect:'manual'});
        if(!stat.ok){info.push('Folder HTTP '+stat.status);continue}
-       const meta=await stat.json();
+       let meta=await stat.json();
+       for(let depth=0;depth<3 && meta.children?.length===1;depth++){
+         const child=meta.children[0];
+         if(child.type==='file'||!child.name||/[/\\]/.test(child.name)||child.name==='..'||child.name==='.')break;
+         path+='/'+encodeURIComponent(child.name);
+         const inner=await fetch('https://pixeldrain.com'+path+'?stat',{redirect:'manual'});
+         if(!inner.ok)break;
+         meta=await inner.json();
+       }
        if(Array.isArray(meta.children)){
          const videos=meta.children.filter(x=>x.type==='file'&&/\.(mp4|mkv|mov|avi|webm|m4v|mpg|mpeg)$/i.test(x.name)&&!/[\\/\x00-\x1f]/.test(x.name));
-         if(videos.length!==1){info.push('Folder: '+videos.length+' videos');continue}
+         if(videos.length!==1){info.push('Folder: '+videos.length+' videos, '+meta.children.length+' items '+meta.children.slice(0,5).map(x=>x.type+' '+String(x.name).split('.').pop().slice(-8)).join(', '));continue}
          path+='/'+encodeURIComponent(videos[0].name);
        }
      }
@@ -467,8 +475,8 @@ el('samples').onclick=async()=>{
      for(let p=2*m;p<finish;p+=4*m)await read(p,Math.min(p+4*m,finish)-1);
      break;
    }
-   for(const f of [.11,.27,.36,.52,.59,.73,.82,1]){
-     const pos=Math.max(0,Math.floor(f*size)-(f===1?4*m:0));
+   for(const f of [.11,.27,.36,.52,.59,.73,.82,1,1.01,1.02,.001,.002]){
+     const pos=f>=1?Math.max(0,size-(1+Math.round((f-1)*100))*4*m):f<.01?Math.floor(f*1000)*4*m:Math.floor(f*size);
      if(pos>0)await read(pos,Math.min(size-1,pos+4*m-1));
    }
  }catch{}
