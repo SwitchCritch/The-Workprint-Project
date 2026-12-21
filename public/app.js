@@ -13,20 +13,70 @@ function date(s){return s?new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{d
 
 function newest(a,b){return (b.added||b.date||'').localeCompare(a.added||a.date||'')}
 function empty(el,msg){el.append(node('p',msg,'muted'))}
-function entries(el,list){if(el.id==='results')return tableEntries(el,list);el.replaceChildren();if(!list.length)return empty(el,'No titles added yet.');for(const f of list){const row=node('article',undefined,'entry '+theme(f.category)),left=node('div',undefined,'entry-copy');left.append(link(f.title+(f.year?' ('+f.year+')':''),'#film/'+encodeURIComponent(f.id)),node('span',f.category,'chip'),node('div',[f.version,f.runtime].filter(Boolean).join(' · '),'meta'));if(el.id==='latest'){left.append(node('p',f.notes||'', 'excerpt'),node('div',[f.format,f.file_size].filter(Boolean).join(' · '),'meta'));row.append(glyph(Math.max(0,categories.indexOf(f.category))))}row.append(left);el.append(row)}}
+const sleeves=['gremlins','killer klowns from outer space','frankenhooker','spawn','marilyn','jurassic park','the crow','ghostbusters'];
+function cover(f){
+ const index=sleeves.indexOf(String(f.title||"").trim().toLowerCase());
+ const box=node('span',undefined,'cover '+theme(f.category));
+ box.setAttribute('aria-hidden','true');
+ if(index>=0&&Number(f.year)===[1984,1988,1990,1997,1963,1993,1994,1984][index]){
+   const img=node('img');
+   img.alt=''; img.loading='lazy'; img.src='/sleeves/'+index+'.webp';
+   box.append(img);
+ }else{
+   box.classList.add('printed');
+   const title=node('b',f.title);
+   title.className=f.title.length>30?'long':'';
+   box.append(node('small','THE WORKPRINT PROJECT'),title,glyph(Math.max(0,categories.indexOf(f.category))),node('strong',f.year||f.category));
+ }
+ return box;
+}
+let tableMode=false;
+$('view').onclick=()=>{
+ tableMode=!tableMode;
+ $('view').textContent=tableMode?'Cover view':'Table view';
+ browse();
+};
+for(const cat of ['',...categories]){
+ const a=link(cat||'All formats','#browse'+(cat?'/'+encodeURIComponent(cat):''));
+ a.dataset.cat=cat;
+ $('formats').append(a);
+}
+function entries(el,list){
+ el.classList.toggle('shelf',el.id==='latest'||!tableMode);
+ if(el.id==='results'&&tableMode)return tableEntries(el,list);
+ el.replaceChildren();
+ if(!list.length)return empty(el,'No matching titles.');
+ let cursor=0;
+ function more(){
+   for(const f of list.slice(cursor,cursor+36)){
+     const a=link('','#film/'+encodeURIComponent(f.id),'tape');
+     a.append(cover(f),node('strong',f.title+(f.year?' ('+f.year+')':'')),node('em',f.category));
+     if(f.version)a.append(node('small',f.version));
+     el.append(a);
+   }
+   cursor+=36;
+   if(cursor<list.length){
+     const button=node('button','Show more ('+(list.length-cursor)+' remaining)','more');
+     button.onclick=()=>{button.remove();more();el.children[cursor-36]?.focus()};
+     el.append(button);
+   }
+ }
+ more();
+}
 function posts(el,list){el.replaceChildren();if(!list.length)return empty(el,'No news posted yet.');for(const p of list){const a=node('article',undefined,'post');a.append(node('div',date(p.date),'meta'),node('h3',p.title),node('p',p.body));el.append(a)}}
-function home(){const c=$('categories');c.replaceChildren();for(const cat of categories){const i=categories.indexOf(cat),a=link('','#browse/'+encodeURIComponent(cat),'category '+styles[i]),copy=node('div');copy.append(node('strong',cat),node('small',descriptions[i]));a.append(glyph(i),copy,node('span','→','arrow'));a.title=films.filter(f=>f.category===cat).length+' entries';c.append(a)}entries($('latest'),films.slice(0,5));posts($('home-news'),[...news].sort(newest).slice(0,3));posts($('all-news'),[...news].sort(newest))}
-function browse(){const q=$('search').value.trim().toLowerCase(),cat=$('category').value;let list=films.filter(f=>(!cat||f.category===cat)&&[f.title,f.year,f.version,f.notes,f.category,f.format,f.resolution,f.audio].join(' ').toLowerCase().includes(q));const sort=$('sort').value;list.sort(sort==='new'?(a,b)=>films.indexOf(a)-films.indexOf(b):sort==='year'?(a,b)=>(a.year||9999)-(b.year||9999):(a,b)=>a.title.localeCompare(b.title));$('count').textContent=list.length+' '+(list.length===1?'title':'titles');entries($('results'),list)}
-function detail(id){const el=$('film');el.replaceChildren();const f=films.find(x=>x.id===id);if(!f)return empty(el,'Title not found.');el.append(node('h1',f.title+(f.year?' ('+f.year+')':'')));const dl=node('dl');for(const [k,v] of [['Category',f.category],['Version',f.version],['Running time',f.runtime],['Resolution',f.resolution],['Video format',f.format],['File size',f.file_size],['Audio',f.audio]]){dl.append(node('dt',k),node('dd',v||'Not recorded'))}el.append(dl);if(f.discs?.length){el.append(node('h2','Discs'));for(const d of f.discs){const item=node('div',undefined,'entry');item.append(node('strong',d.label),node('span',[d.format,d.file_size,d.runtime].filter(Boolean).join(' · '),'meta'),link('Download '+d.label,'/account?film='+encodeURIComponent(f.id+'--'+d.id),'download-button'));el.append(item)}}else el.append(downloads(f));for(const part of (f.discs?.length?f.discs:[null])){
+function home(){const c=$('categories');c.replaceChildren();for(const cat of categories){const i=categories.indexOf(cat),a=link('','#browse/'+encodeURIComponent(cat),'category '+styles[i]),copy=node('div');copy.append(node('strong',cat),node('small',descriptions[i]));a.append(glyph(i),copy,node('span','→','arrow'));a.title=films.filter(f=>f.category===cat).length+' entries';c.append(a)}entries($('latest'),films.slice(0,8));posts($('home-news'),[...news].sort(newest).slice(0,3));posts($('all-news'),[...news].sort(newest))}
+function browse(){document.querySelectorAll('#formats a').forEach((a,i)=>a.setAttribute('aria-current',($('category').value===a.dataset.cat)?'true':'false'));const q=$('search').value.trim().toLowerCase(),cat=$('category').value;let list=films.filter(f=>(!cat||f.category===cat)&&[f.title,f.year,f.version,f.notes,f.category,f.format,f.resolution,f.audio].join(' ').toLowerCase().includes(q));const sort=$('sort').value;list.sort(sort==='new'?(a,b)=>films.indexOf(a)-films.indexOf(b):sort==='year'?(a,b)=>(a.year||9999)-(b.year||9999):(a,b)=>a.title.localeCompare(b.title));$('count').textContent=list.length+' '+(list.length===1?'title':'titles');entries($('results'),list)}
+function detail(id){const el=$('film');el.replaceChildren();const f=films.find(x=>x.id===id);if(!f)return empty(el,'Title not found.');el.append(cover(f),node('h1',f.title+(f.year?' ('+f.year+')':'')));const dl=node('dl');for(const [k,v] of [['Category',f.category],['Version',f.version],['Running time',f.runtime],['Resolution',f.resolution],['Video format',f.format],['File size',f.file_size],['Audio',f.audio]]){dl.append(node('dt',k),node('dd',v||'Not recorded'))}el.append(dl);if(f.discs?.length){el.append(node('h2','Discs'));for(const d of f.discs){const item=node('div',undefined,'entry');item.append(node('strong',d.label),node('span',[d.format,d.file_size,d.runtime].filter(Boolean).join(' · '),'meta'),link('Download '+d.label,'/account?film='+encodeURIComponent(f.id+'--'+d.id),'download-button'));el.append(item)}}else el.append(downloads(f));for(const part of (f.discs?.length?f.discs:[null])){
  const id=part?f.id+'--'+part.id:f.id;
  const box=node('section'),img=node('img'),a=link('','/film-stills?id='+encodeURIComponent(id));
  box.hidden=true;img.alt='Film preview from '+f.title+(part?' — '+part.label:'');img.style.cssText='display:block;width:100%;height:auto;border-radius:6px';a.target='_blank';a.rel='noopener';
  img.onload=()=>{box.hidden=false};img.onerror=()=>box.remove();a.append(img);box.append(node('h2',part?'Screenshots · '+part.label:'Screenshots'),a);el.append(box);img.src=a.href
 }el.append(node('h2','Notes'),node('p',f.notes||'No additional notes.','notes'))}
-function route(){let [page,arg]=location.hash.slice(1).split('/');if(!['home','browse','news','film','about'].includes(page))page='home';for(const id of ['home','browse','news','detail','about'])$(id).hidden=id!==(page==='film'?'detail':page);if(page==='browse'){$('category').value=categories.includes(decode(arg))?decode(arg):'';browse()}if(page==='film')detail(decode(arg));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+page));window.scrollTo(0,0)}
+function route(){let [page,arg]=location.hash.slice(1).split('/');if(!['home','browse','news','film','about'].includes(page))page='home';for(const id of ['home','browse','news','detail','about'])$(id).hidden=id!==(page==='film'?'detail':page);if(page==='browse'){$('detail').querySelector('a').href=location.hash;$('category').value=categories.includes(decode(arg))?decode(arg):'';browse()}if(page==='film')detail(decode(arg));document.querySelectorAll('.mast nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(page==='film'?'browse':page)));window.scrollTo(0,0)}
 function decode(s){try{return decodeURIComponent(s||'')}catch{return ''}}
 for(const c of categories){const o=node('option',c);o.value=c;$('category').append(o)}
 $('search').addEventListener('input',browse);$('sort').addEventListener('change',browse);$('category').addEventListener('change',()=>{const hash='#browse'+($('category').value?'/'+encodeURIComponent($('category').value):'');if(location.hash===hash)browse();else location.hash=hash});window.addEventListener('hashchange',route);
 async function load(){try{const responses=await Promise.all(['collection.json','news.json'].map(p=>fetch(p,{cache:'no-cache'})));if(responses.some(r=>!r.ok))throw Error('Data unavailable');[films,news]=await Promise.all(responses.map(r=>r.json()));if(!Array.isArray(films)||!Array.isArray(news))throw Error('Invalid data');home();route()}catch(e){$('error').hidden=false;$('error').textContent='The catalogue could not be loaded. Please refresh or try again later.';route()}}load();
 function downloads(f){const box=node('div',undefined,'disc-downloads');if(f.discs?.length){for(const d of f.discs)box.append(link('Download '+d.label,'/account?film='+encodeURIComponent(f.id+'--'+d.id),'download-button'))}else box.append(link('Download','/account?film='+encodeURIComponent(f.id),'download-button'));return box}
 function tableEntries(el,list){el.replaceChildren();if(!list.length)return empty(el,'No titles added yet.');const tv=$('category').value==='TV Broadcasts';const sc=node('div',undefined,'table-scroll'),t=node('table',undefined,'catalogue-table'),h=node('thead'),hr=node('tr');const labels=tv?['Film','Category','Version','Format','File size','Running time','Download']:['Film','Category','Resolution','Format','File size','Audio','Running time','Download'];for(const label of labels){const th=node('th',label);th.scope='col';hr.append(th)}h.append(hr);t.append(h);const body=node('tbody');for(const f of list){const tr=node('tr',undefined,theme(f.category));const cells=[link(f.title+(f.year?' ('+f.year+')':''),'#film/'+encodeURIComponent(f.id)),node('span',f.category,'chip'),node('span',(tv?f.version:f.resolution)||'—'),node('span',f.format||'—'),node('span',f.file_size||'—')];if(!tv)cells.push(node('span',f.audio||'—'));cells.push(node('span',f.runtime||'—'),downloads(f));for(const [i,item] of cells.entries()){const td=node('td');if(tv&&i===2){td.style.whiteSpace='normal';td.style.minWidth='240px';td.style.maxWidth='480px';td.style.lineHeight='1.5';td.style.overflowWrap='anywhere'}td.append(item);tr.append(td)}body.append(tr)}t.append(body);sc.append(t);el.append(sc)}
+
