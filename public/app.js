@@ -14,13 +14,13 @@ function date(s){return s?new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{d
 function newest(a,b){return (b.added||b.date||'').localeCompare(a.added||a.date||'')}
 function empty(el,msg){el.append(node('p',msg,'muted'))}
 const sleeves=['gremlins','killer klowns from outer space','frankenhooker','spawn','marilyn','jurassic park','the crow','ghostbusters'];
-function cover(f){
+function cover(f,failed=false){
  const index=sleeves.indexOf(String(f.title||"").trim().toLowerCase());
  const box=node('span',undefined,'cover '+theme(f.category));
  box.setAttribute('aria-hidden','true');
- if(index>=0&&Number(f.year)===[1984,1988,1990,1997,1963,1993,1994,1984][index]){
+ if(!failed&&(f.artwork||index>=0&&(!f.year||Number(f.year)===[1984,1988,1990,1997,1963,1993,1994,1984][index]))){
    const img=node('img');
-   img.alt=''; img.loading='lazy'; img.src='/sleeves/'+index+'.webp';
+   img.alt=''; img.loading='lazy'; img.referrerPolicy='no-referrer'; img.onerror=()=>box.replaceWith(cover(f,true)); img.src=f.artwork||'/sleeves/'+index+'.webp';
    box.append(img);
  }else{
    box.classList.add('printed');
