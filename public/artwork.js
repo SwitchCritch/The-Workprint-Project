@@ -28,7 +28,7 @@ byId('find').onclick=async()=>{
     byId(row.url?'found':'missing').append(line);done++;
    }
    report();
-   if(errors>=4)break;
+   if(errors>=4||document.querySelector('#missing').innerText.includes('HTTP 429')){paused=true;break;}
    await new Promise(resolve=>setTimeout(resolve,5000));
   }
   status.append(paused?' · Paused':' · Finished');

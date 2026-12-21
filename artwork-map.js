@@ -1,5 +1,6 @@
 const identity=s=>String(s).normalize('NFD').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
 const films=[
+["Superman II","tt0081573",1980],
 ["Spider-Man 2","tt0316654",2004],
 ["Rodan","tt0049782",1959],
 ["Leatherface The Texas Chainsaw Massacre Part 3","tt0099994",1990],
@@ -270,7 +271,7 @@ const films=[
 ["Star Wars","tt0076759",1977]
 ];
 const posters=new Map(films.map(([title,id,year])=>[identity(title),{id,year}]));
-const special=["Halloween Triple Treat TV Spot","The Making of RoboCop","The Making of A Nightmare on Elm Street 4 The Dream Master","Nirvana Unplugged Uncut Uncensored","Looney Tunes Bugs Daffy The Wartime Cartoons","Voltron Planet Doom","Star Wars Trilogy Special Edition","The Curse of the Werewolf Alien Partial"].map(identity);
+const special=["Halloween Triple Treat TV Spot","The Making of RoboCop","The Making of A Nightmare on Elm Street 4 The Dream Master","Nirvana Unplugged Uncut and Uncensored","Looney Tunes Bugs and Daffy The Wartime Cartoons","Voltron Planet Doom","Star Wars Trilogy Special Edition","The Curse of the Werewolf Alien Partial","Semya vurdalakov","Night of the Ghouls","Sweet Home","Hong Kong 97","Amon Saga","Michael Jackson’s Ghosts"].map(identity);
 const local=['Gremlins','Killer Klowns From Outer Space','Frankenhooker','Spawn','Marilyn','Jurassic Park','The Crow','Ghostbusters'].map(identity);
 export function preset(f){
  const k=identity(f.title), custom=special.indexOf(k), sleeve=local.indexOf(k);

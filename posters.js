@@ -49,13 +49,13 @@ export async function attachArtwork(env,films){
   const rows=(await env.DB.prepare('SELECT identity,url FROM movie_artwork').all()).results;
   const images=new Map(rows.map(r=>[r.identity,r.url]));
   for(const f of films)f.artwork=images.get(key(f))||preset(f);
- }catch{ /* Cache may not have been initialised yet. */ for(const f of films)f.artwork=preset(f); /*  */ }
+ }catch{ /* Cache may not have been initialised yet. */ for(const f of films)f.artwork=preset(f); }
 }
 export async function posters(req,env,{session,collection,page}){
  const user=await session(env,req);
  if(user?.uid!=='admin')return page('Administrator access required.',403);
  const u=new URL(req.url);
- if(req.method==='GET')return page('<h2>Movie covers</h2><p>Find posters for titles without artwork. Matching uses the title and release year. Review unmatched titles below.</p><button id="check">Check covers</button> <button id="find">Find missing covers</button> <button id="stop">Pause</button><p role="status" id="progress"></p><div id="missing"></div><div id="found"></div><script src="/artwork.js?v=2" defer></script>',200,{'Content-Security-Policy':"default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' https://m.media-amazon.com https://images.metahub.space; base-uri 'none'; frame-ancestors 'none'"});
+ if(req.method==='GET')return page('<h2>Movie covers</h2><p>Find posters for titles without artwork. Matching uses the title and release year. Review unmatched titles below.</p><button id="check">Check covers</button> <button id="find">Find missing covers</button> <button id="stop">Pause</button><p role="status" id="progress"></p><div id="missing"></div><div id="found"></div><script src="/artwork.js?v=3" defer></script>',200,{'Content-Security-Policy':"default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' https://m.media-amazon.com https://images.metahub.space; base-uri 'none'; frame-ancestors 'none'"});
  if(req.method!=='POST'||req.headers.get('Origin')!==u.origin)return new Response(null,{status:403});
  const ids=u.searchParams.getAll('id');
  if(ids.length<1||ids.length>5)return new Response(null,{status:400});
