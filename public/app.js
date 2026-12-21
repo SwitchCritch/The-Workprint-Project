@@ -22,6 +22,7 @@ function cover(f,failed=false){
    const img=node('img');
    img.alt=''; img.loading='lazy'; img.referrerPolicy='no-referrer'; img.onerror=()=>box.replaceWith(cover(f,true)); img.src=f.artwork||'/sleeves/'+index+'.webp';
    box.append(img);
+   if(f.artwork?.startsWith("/sleeves/s")){box.classList.add("special"); box.append(node("b",f.title))}
  }else{
    box.classList.add('printed');
    const title=node('b',f.title);
