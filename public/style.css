@@ -19,10 +19,10 @@ nav{gap:clamp(.9rem,2vw,2.25rem)}
 nav a,.brand,.category,.button,.tape,.download-button,#formats a{text-decoration:none}
 .mast nav a{color:#fff;font-weight:700;padding:.7rem 0;border-bottom:4px solid transparent}
 .mast nav a:is(:hover,.active){border-color:var(--mint)}
-.hero{background:linear-gradient(90deg,#09091afe 0%,#09091ac9 29%,transparent 58%),url('/rental.webp') center center/cover no-repeat;margin-inline:calc((100% - 100vw)/2);padding:clamp(36px,4vw,86px) max(3vw,calc((100vw - 1440px)/2));min-height:min(47vw,740px);display:flex;align-items:center}
+.hero{background:linear-gradient(90deg,#09091afe 0%,#09091ac9 29%,transparent 58%),url('/rental.webp') right center/cover no-repeat;margin-inline:calc((100% - 100vw)/2);padding:clamp(36px,4vw,86px) max(3vw,calc((100vw - 1440px)/2));min-height:min(44vw,740px);display:flex;align-items:center}
 body{overflow-x:clip}
 .hero-copy{width:46%}
-.hero h1{font-size:clamp(3rem,6.8vw,7.1rem);line-height:.99;margin:0;letter-spacing:-.055em;-webkit-text-stroke:.02em}
+.hero h1{font-size:clamp(3rem,6.8vw,7.1rem);line-height:.99;margin:0;letter-spacing:-.025em;-webkit-text-stroke:.009em}
 .hero p{font-size:clamp(1rem,1.45vw,1.45rem);max-width:36ch;margin:1.1em 0 1.45em;text-wrap:pretty}
 button,.button,.download-button{cursor:pointer;display:inline-block;background:var(--mint);color:#090819;border:0;border-radius:7px;padding:.75em 1.2em;font:bold 1rem/1.3 Arial,sans-serif}
 .hero .button{font-size:clamp(1.1rem,1.6vw,1.6rem);font-weight:900;letter-spacing:-.025em}
@@ -111,7 +111,7 @@ footer nav{margin-bottom:1rem}
 }
 @media(max-width:760px){
  .mast nav{justify-content:center;font-size:clamp(.72rem,2.75vw,.95rem);gap:2.5vw}
- .hero{background:linear-gradient(0deg,#100e20 0%,#100e20 calc(100% - 72vw),transparent calc(100% - 40vw)),url('/rental.webp') 90% top/auto 76vw no-repeat;align-items:flex-end;padding:0 5vw 1rem}
+ .hero{background:linear-gradient(0deg,#100e20 0%,#100e20 calc(100% - 72vw),transparent calc(100% - 40vw)),url('/rental.webp') 98% top/auto 76vw no-repeat;align-items:flex-end;padding:0 5vw 1rem}
  .hero-copy{width:100%;padding-top:58vw}
  .hero h1{font-size:clamp(3rem,10vw,4.5rem);text-shadow:0 2px 10px #080516}
  .hero p{max-width:46ch;margin:.85rem 0 1.15rem}
