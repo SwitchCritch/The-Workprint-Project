@@ -1,3 +1,4 @@
+import {addNotes} from './notes.js';
 import {posters,attachArtwork} from './posters.js';
 import {lounge} from './lounge.js';
 const enc=new TextEncoder();
@@ -22,7 +23,7 @@ async function collection(env,req){
  const a=await env.ASSETS.fetch(new Request(new URL('/collection.json',req.url)));if(!a.ok)throw Error('Catalogue asset unavailable');const base=await a.json();
  const edits=(await env.DB.prepare('SELECT id,data,deleted,created FROM catalogue_edits ORDER BY created DESC,id').all()).results;
  const map=new Map(edits.map(e=>[e.id,e])),ids=new Set(base.map(f=>f.id));
- return [...edits.filter(e=>!e.deleted&&!ids.has(e.id)).map(e=>JSON.parse(e.data)),...base.filter(f=>!map.get(f.id)?.deleted).map(f=>map.has(f.id)?JSON.parse(map.get(f.id).data):f)];
+ return [...edits.filter(e=>!e.deleted&&!ids.has(e.id)).map(e=>JSON.parse(e.data)),...base.filter(f=>!map.get(f.id)?.deleted).map(f=>map.has(f.id)?JSON.parse(map.get(f.id).data):f)].map(addNotes);
 }
 async function films(env,req){const list=await collection(env,req);return list.flatMap(f=>f.discs?.length?f.discs.map(d=>({...f,id:f.id+'--'+d.id,title:f.title+' — '+d.label})): [f])}
 const movieFields=[['title','Film title',200],['year','Release year',4],['version','Version / edition',250],['resolution','Resolution',80],['format','Video format',80],['file_size','File size',80],['audio','Audio',150],['runtime','Running time',80]];
@@ -261,6 +262,8 @@ if(action==='save-movie'||action==='delete-movie'){
  const f=existing?{...existing}:{id:'movie-'+random().slice(0,24)};
  for(const [key,label,max] of movieFields){const v=String(d.get(key)||'').trim();if(v.length>max)return page('Invalid '+esc(label)+'.',400);if(key==='year'){if(v&&!/^[0-9]{4}$/.test(v))return page('Enter a four-digit year.',400);f[key]=v?Number(v):null}else f[key]=v}
  f.category=String(d.get('category')||'');f.notes=String(d.get('notes')||'').trim();
+ delete f.noteSource;
+ if(!existing||f.notes.replace(/\r\n/g,'\n')!==(existing.notes||'').replace(/\r\n/g,'\n').trim())f.notesEdited=true;
  if(!f.title||!movieCategories.includes(f.category)||f.notes.length>3000)return page('Check title, category and notes.',400);if(d.get('duplicate_ok')!=='yes'&&(!existing||norm(existing.title)!==norm(f.title)||existing.category!==f.category)&&list.some(m=>m.id!==f.id&&m.category===f.category&&norm(m.title)===norm(f.title)&&(!m.year||!f.year||Number(m.year)===Number(f.year))))return page('A matching film already exists in this category. Go back and check the existing entry, or select the intentional duplicate checkbox if this is a distinct edition.',409);
  const count=Number(d.get('disc_count'));if(!Number.isInteger(count)||count<0||count>100)return page('Invalid disc count.',400);
  const discs=[],seen=new Set(),oldDiscs=new Map((existing?.discs||[]).map(x=>[x.id,x])),linkInputs=[];const mainUrls=suppliedLinks(d,'movie_url');if(mainUrls.length)linkInputs.push({id:f.id,raw:mainUrls});

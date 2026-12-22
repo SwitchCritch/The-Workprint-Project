@@ -180,7 +180,14 @@ function detail(id){
   }
  }
  for(const part of (discs?f.discs:[null]))el.append(filmStills(f,part));
- el.append(filmNotes(f.notes));
+ const notes=filmNotes(f.notes);
+ if(f.noteSource?.startsWith('https://')){
+  const source=node('p');
+  const ref=link('Source · '+new URL(f.noteSource).hostname.replace(/^www\./,'')+' ↗',f.noteSource);
+  ref.target='_blank';ref.rel='noopener noreferrer';
+  source.append(ref);notes.append(source);
+ }
+ el.append(notes);
 }
 function route(){let [page,arg]=location.hash.slice(1).split('/');if(!['home','browse','news','film','about'].includes(page))page='home';for(const id of ['home','browse','news','detail','about'])$(id).hidden=id!==(page==='film'?'detail':page);if(page==='browse'){$('detail').querySelector('a').href=location.hash;$('category').value=categories.includes(decode(arg))?decode(arg):'';browse()}if(page==='film')detail(decode(arg));document.querySelectorAll('.mast nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(page==='film'?'browse':page)));window.scrollTo(0,0)}
 function decode(s){try{return decodeURIComponent(s||'')}catch{return ''}}
