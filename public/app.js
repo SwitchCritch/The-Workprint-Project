@@ -67,12 +67,75 @@ function entries(el,list){
 function posts(el,list){el.replaceChildren();if(!list.length)return empty(el,'No news posted yet.');for(const p of list){const a=node('article',undefined,'post');a.append(node('div',date(p.date),'meta'),node('h3',p.title),node('p',p.body));el.append(a)}}
 function home(){const c=$('categories');c.replaceChildren();for(const cat of categories){const i=categories.indexOf(cat),a=link('','#browse/'+encodeURIComponent(cat),'category '+styles[i]),copy=node('div');copy.append(node('strong',cat),node('small',descriptions[i]));a.append(glyph(i),copy,node('span','→','arrow'));a.title=films.filter(f=>f.category===cat).length+' entries';c.append(a)}entries($('latest'),films.slice(0,8));posts($('home-news'),[...news].sort(newest).slice(0,3));posts($('all-news'),[...news].sort(newest))}
 function browse(){document.querySelectorAll('#formats a').forEach((a,i)=>a.setAttribute('aria-current',($('category').value===a.dataset.cat)?'true':'false'));const q=$('search').value.trim().toLowerCase(),cat=$('category').value;let list=films.filter(f=>(!cat||f.category===cat)&&[f.title,f.year,f.version,f.notes,f.category,f.format,f.resolution,f.audio].join(' ').toLowerCase().includes(q));const sort=$('sort').value;list.sort(sort==='new'?(a,b)=>films.indexOf(a)-films.indexOf(b):sort==='year'?(a,b)=>(a.year||9999)-(b.year||9999):(a,b)=>a.title.localeCompare(b.title));$('count').textContent=list.length+' '+(list.length===1?'title':'titles');entries($('results'),list)}
+function editCover(id,trigger){
+ const film=films.find(f=>f.id===id);
+ const dialog=node('dialog',undefined,'cover-editor');
+ dialog.setAttribute('aria-label','Edit cover');
+ const input=node('input'),preview=node('img'),status=node('p','Choose a JPG, PNG or WebP image up to 15 MB.');
+ input.type='file';input.accept='image/jpeg,image/png,image/webp';
+ input.setAttribute('aria-label','Choose cover image');
+ status.setAttribute('role','status');
+ preview.alt='Cover preview';preview.hidden=true;
+ const save=node('button','Save cover'),cancel=node('button','Cancel'),reset=node('button','Restore original cover');
+ save.disabled=true;
+ reset.hidden=!film.artwork?.startsWith('/film-cover?');
+ const buttons=node('div');
+ buttons.append(save,reset,cancel);
+ dialog.append(node('h2','Edit cover'),node('p',film.title),input,preview,status,buttons);
+ document.body.append(dialog);
+ let image,objectURL,busy=false;
+ dialog.onclose=()=>{if(objectURL)URL.revokeObjectURL(objectURL);dialog.remove();trigger.focus()};
+ dialog.oncancel=e=>{if(busy)e.preventDefault()};
+ cancel.onclick=()=>dialog.close();
+ input.onchange=async()=>{
+  const file=input.files[0];
+  save.disabled=true;preview.hidden=true;image=null;
+  if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>15*1024*1024){
+   status.textContent='Choose a JPG, PNG or WebP up to 15 MB.';return;
+  }
+  input.disabled=reset.disabled=true;
+  status.textContent='Preparing preview…';
+  try{
+   const bitmap=await createImageBitmap(file);
+   const canvas=node('canvas'),scale=Math.min(1,900/bitmap.width,1350/bitmap.height);
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+   canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+   bitmap.close();
+   image=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.88));
+   if(!image||image.size>1048576)throw Error();
+   if(!dialog.open)return;
+   if(objectURL)URL.revokeObjectURL(objectURL);
+   objectURL=URL.createObjectURL(image);
+   preview.src=objectURL;preview.hidden=false;save.disabled=false;
+   status.textContent='This will change only this listing.';
+  }catch{status.textContent='Could not prepare this image. Try a smaller JPG, PNG or WebP.'}
+  finally{input.disabled=reset.disabled=false}
+ };
+ async function submit(restore){
+  busy=true;input.disabled=save.disabled=cancel.disabled=reset.disabled=true;
+  status.textContent='Saving…';
+  try{
+   const response=await fetch('/film-cover?id='+encodeURIComponent(id),restore?{method:'DELETE'}:{method:'PUT',body:image});
+   if(!response.ok)throw Error(response.status===403?'Sign in again with movie editing access.':'Unable to save. Please try again.');
+   dialog.close();location.reload();
+  }catch(err){
+   status.textContent=err.message;
+   busy=false;input.disabled=cancel.disabled=reset.disabled=false;save.disabled=!image;
+  }
+ }
+ save.onclick=()=>submit(false);
+ reset.onclick=()=>{if(confirm('Remove this custom cover and restore the original?'))submit(true)};
+ dialog.showModal();
+}
 async function addEditAction(actions,id){
  try{
   const response=await fetch('/account?can_edit=1',{cache:'no-store'});
   if(!response.ok||(await response.json()).canEdit!==true||!actions.isConnected)return;
   const action=link('Edit movie','/account?movie='+encodeURIComponent(id)+'&from_film=1','button');
-  actions.append(action);
+  const edit=node('button','Edit cover','button');
+  edit.onclick=()=>editCover(id,edit);
+  actions.append(action,edit);
  }catch{/* A failed permission check must leave the public page usable. */}
 }
 function filmNotes(text){
@@ -195,5 +258,8 @@ for(const c of categories){const o=node('option',c);o.value=c;$('category').appe
 $('search').addEventListener('input',browse);$('sort').addEventListener('change',browse);$('category').addEventListener('change',()=>{const hash='#browse'+($('category').value?'/'+encodeURIComponent($('category').value):'');if(location.hash===hash)browse();else location.hash=hash});window.addEventListener('hashchange',route);
 async function load(){try{const responses=await Promise.all(['collection.json','news.json'].map(p=>fetch(p,{cache:'no-cache'})));if(responses.some(r=>!r.ok))throw Error('Data unavailable');[films,news]=await Promise.all(responses.map(r=>r.json()));if(!Array.isArray(films)||!Array.isArray(news))throw Error('Invalid data');home();route()}catch(e){$('error').hidden=false;$('error').textContent='The catalogue could not be loaded. Please refresh or try again later.';route()}}load();
 function downloads(f){const box=node('div',undefined,'disc-downloads');if(f.discs?.length){for(const d of f.discs)box.append(link('Download '+d.label,'/account?film='+encodeURIComponent(f.id+'--'+d.id),'download-button'))}else box.append(link('Download','/account?film='+encodeURIComponent(f.id),'download-button'));return box}
-function tableEntries(el,list){el.replaceChildren();if(!list.length)return empty(el,'No titles added yet.');const tv=$('category').value==='TV Broadcasts';const sc=node('div',undefined,'table-scroll'),t=node('table',undefined,'catalogue-table'),h=node('thead'),hr=node('tr');const labels=tv?['Film','Category','Version','Format','File size','Running time','Download']:['Film','Category','Resolution','Format','File size','Audio','Running time','Download'];for(const label of labels){const th=node('th',label);th.scope='col';hr.append(th)}h.append(hr);t.append(h);const body=node('tbody');for(const f of list){const tr=node('tr',undefined,theme(f.category));const cells=[link(f.title+(f.year?' ('+f.year+')':''),'#film/'+encodeURIComponent(f.id)),node('span',f.category,'chip'),node('span',(tv?f.version:f.resolution)||'—'),node('span',f.format||'—'),node('span',f.file_size||'—')];if(!tv)cells.push(node('span',f.audio||'—'));cells.push(node('span',f.runtime||'—'),downloads(f));for(const [i,item] of cells.entries()){const td=node('td');if(tv&&i===2){td.style.whiteSpace='normal';td.style.minWidth='240px';td.style.maxWidth='480px';td.style.lineHeight='1.5';td.style.overflowWrap='anywhere'}td.append(item);tr.append(td)}body.append(tr)}t.append(body);sc.append(t);el.append(sc)}
+function tableEntries(el,list){el.replaceChildren();if(!list.length)return empty(el,'No titles added yet.');const tv=$('category').value==='TV Broadcasts';const sc=node('div',undefined,'table-scroll'),t=node('table',undefined,'catalogue-table'),h=node('thead'),hr=node('tr');const labels=['Film','Category',...(tv?['Version']:[]),'Download'];for(const label of labels){const th=node('th',label);th.scope='col';hr.append(th)}h.append(hr);t.append(h);const body=node('tbody');for(const f of list){const tr=node('tr',undefined,theme(f.category));const cells=[link(f.title+(f.year?' ('+f.year+')':''),'#film/'+encodeURIComponent(f.id)),node('span',f.category,'chip')];
+ if(tv)cells.push(node('span',f.version||'—'));
+ cells.push(downloads(f));
+ for(const [i,item] of cells.entries()){const td=node('td');if(tv&&i===2){td.style.whiteSpace='normal';td.style.minWidth='240px';td.style.maxWidth='480px';td.style.lineHeight='1.5';td.style.overflowWrap='anywhere'}td.append(item);tr.append(td)}body.append(tr)}t.append(body);sc.append(t);el.append(sc)}
 

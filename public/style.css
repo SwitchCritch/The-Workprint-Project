@@ -196,3 +196,18 @@ footer nav{margin-bottom:1rem}
  #film #disc-list,.stills,.film-notes{margin-top:1.7rem}
  .still-viewer img{min-width:780px}
 }
+
+.catalogue-table :is(th,td):last-child{width:1%;white-space:nowrap}
+.catalogue-table td:first-child{overflow-wrap:anywhere}
+.cover-editor{width:min(420px,94vw);background:#18152c;color:white;border:1px solid #63598b;border-radius:14px;padding:1.4rem}
+.cover-editor::backdrop{background:#070519cc}
+.cover-editor input{width:100%}
+.cover-editor img{max-width:100%;max-height:36vh;margin:1rem auto 0}
+.cover-editor img:not([hidden]){display:block}
+.cover-editor div{display:flex;flex-wrap:wrap;gap:.6rem}
+.cover-editor button:disabled{opacity:.55}
+.cover-editor button:not(:first-child){background:#363153;color:white}
+@media(max-width:560px){
+ .catalogue-table :is(th,td){padding:8px 5px;font-size:.8rem;min-width:0}
+ .catalogue-table .download-button{padding:.5em}
+}
