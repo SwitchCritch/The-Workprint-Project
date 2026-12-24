@@ -218,7 +218,7 @@ async function applyCustomCovers(env,data){
  const {results}=await env.DB.prepare('SELECT id,version FROM film_covers').all();
  const versions=new Map(results.map(r=>[r.id,r.version]));
  for(const film of data)if(versions.has(film.id)){
-  film.artwork='/film-cover?id='+encodeURIComponent(film.id)+'&v='+versions.get(film.id);
+  film.artwork='/film-cover?id='+encodeURIComponent(film.id)+'&v='+versions.get(film.id)+'&format=jpeg';
  }
 }
 async function filmCover(req,env,u){
