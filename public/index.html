@@ -8,4 +8,60 @@
 <main class="wrap"><div id="error" role="alert" hidden></div><section id="home"><div class="hero"><div class="hero-copy"><h1>Beyond<br>the final cut.</h1><p>A curated catalogue of rare film versions — workprints, screeners, alternate cuts and other hard-to-find releases from cinema history.</p><a class="button" href="#browse">Browse Collection</a></div></div><div class="section-head"><h2>Browse by Format</h2><span>Browse by format or source</span></div><div id="categories" class="categories"></div><div class="section-head"><h2>Latest Additions</h2><span>Recently added to the catalogue</span><a href="#browse">View All →</a></div><div id="latest"></div><div class="section-head"><h2>News</h2><span>Updates, additions and project notes</span><a href="#news">View All News →</a></div><div id="home-news"></div></section>
 <section id="browse" hidden><h1>Browse Collection</h1><p>Explore the archive of rare film versions, from workprints and screeners to vintage theatrical prints.</p>
 <div class="catalog"><aside id="formats" aria-label="Format"><h2>Format</h2></aside><div class="listing"><div class="filters"><label>Search<input id="search" type="search" placeholder="Search films…"></label><label class="compact">Category<select id="category"><option value="">All categories</option></select></label><label>Sort<select id="sort"><option value="title">Alphabetical</option><option value="new" selected>Newest added</option><option value="year">Film year</option></select></label><button id="view" type="button">Table view</button></div><p id="count" aria-live="polite"></p><div id="results"></div></div></div></section><section id="news" hidden><h1>Project news</h1><div id="all-news"></div></section><section id="detail" hidden><p><a href="#browse">← Back to collection</a></p><div id="film"></div></section><section id="about" hidden><h1>About the Project</h1><p>A personal catalogue of rare film versions, vintage recordings and physical media. This archive documents versions in the collection, including their running time, format, audio and notes. Downloads are available for authorised materials only, subject to member limits.</p><a href="#browse">Browse Collection →</a></section></main>
-<footer class="wrap"><nav><a href="/submit-film">Submit a Film</a><a href="/contact">Contact Us</a><a href="#about">About the Project</a></nav>The Workprint Project · Personal collection catalogue · Downloads for authorised materials only.</footer></body></html>
+<footer class="wrap"><nav><a href="/submit-film">Submit a Film</a><a href="/contact">Contact Us</a><a href="#about">About the Project</a></nav>The Workprint Project · Personal collection catalogue · Downloads for authorised materials only.</footer>
+<template id="christmas-2026">
+<style>
+#home .festive {position:relative;isolation:isolate;overflow:hidden}
+.festive::before,.festive::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.festive::before{background:radial-gradient(ellipse at bottom left,#00463f99,transparent 61%),radial-gradient(ellipse at top left,#960e3659,transparent 53%)}
+.festive::after{background:radial-gradient(circle,#fff 1px,transparent 2px) 0 0/103px 137px,radial-gradient(circle,#fffb 1.5px,transparent 2.5px) 0 0/179px 113px,radial-gradient(circle,#fff9 1px,transparent 1.5px) 0 0/61px 83px;mask-image:linear-gradient(110deg,transparent 30%,black 80%)}
+.festive .lights{position:absolute;top:0;left:0;width:100%;height:40px;pointer-events:none;filter:drop-shadow(0 2px 6px #ffc96699)}
+#home .festive h1{font-size:clamp(2rem,6.5vw,7rem);color:#fff6db;text-shadow:0 4px #901437,0 0 28px #ea284a66}
+.festive h1 span{color:#ffda83}
+.festive .edition{color:#94ffdd;font:bold .8rem/1.5 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:1rem 0 .7rem}
+#home .festive p{color:#fff8ed;max-width:40ch}
+#home .festive .button{background:#ffdc91;color:#281126;border-color:#ffe5ad;box-shadow:0 0 24px #ffbf5033}
+#home .festive .button:hover{background:#fff2ce}
+@media(max-width:760px){
+ #home .festive h1{font-size:min(14vw,5rem)}
+ .festive::after{mask-image:linear-gradient(black,transparent 54vw)}
+ .festive .edition{font-size:.7rem}
+}
+</style>
+<svg class="lights" aria-hidden="true"><defs><pattern id="xmas-bulbs" width="220" height="40" patternUnits="userSpaceOnUse">
+<path d="M0 0Q110 34 220 0" stroke="#264036" stroke-width="2" fill="none"/>
+<g stroke="#fff9"><ellipse cx="26" cy="12" rx="4" ry="7" fill="#ff4262"/><ellipse cx="81" cy="22" rx="4" ry="7" fill="#ffe68e"/><ellipse cx="139" cy="22" rx="4" ry="7" fill="#50ffd1"/><ellipse cx="194" cy="12" rx="4" ry="7" fill="#ffdb79"/></g>
+</pattern></defs><rect width="100%" height="40" fill="url(#xmas-bulbs)"/></svg>
+<div class="edition">✦ &nbsp; The Christmas Edition · 2026</div>
+<h1>Merry<br><span>Christmas!</span></h1>
+<p>To everyone who dug out an old tape, spotted a missing scene or shared a favourite find this year, thank you for keeping film history alive. From all of us at The Workprint Project, we hope you get to curl up with someone you love and a film you know by heart.</p>
+</template>
+<script>
+(() => {
+  const end = Date.parse('2026-12-26T00:00:00Z');
+  if (Date.now() >= end) return;
+  const hero = document.querySelector('#home .hero');
+  const copy = hero.querySelector('.hero-copy');
+  const original = [...copy.childNodes];
+  const button = copy.querySelector('.button');
+  hero.classList.add('festive');
+  copy.replaceChildren(document.getElementById('christmas-2026').content.cloneNode(true), button);
+  let timer;
+  function checkExpiry() {
+    clearTimeout(timer);
+    const remaining = end - Date.now();
+    if (remaining > 0) {
+      timer = setTimeout(checkExpiry, Math.min(remaining, 3600000));
+      return;
+    }
+    hero.classList.remove('festive');
+    copy.replaceChildren(...original);
+    window.removeEventListener('pageshow', checkExpiry);
+    document.removeEventListener('visibilitychange', checkExpiry);
+  }
+  window.addEventListener('pageshow', checkExpiry);
+  document.addEventListener('visibilitychange', checkExpiry);
+  checkExpiry();
+})();
+</script>
+</body></html>
