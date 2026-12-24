@@ -227,7 +227,7 @@ async function filmCover(req,env,u){
  if(!safeId(id))return fail(400);
  if(req.method==='GET'){
   const row=await env.DB.prepare('SELECT jpeg FROM film_covers WHERE id=? AND version=?').bind(id,u.searchParams.get('v')||'').first();
-  return row?new Response(row.jpeg,{headers:{'Content-Type':'image/jpeg','X-Content-Type-Options':'nosniff','Cache-Control':'public, max-age=86400','Content-Security-Policy':"default-src 'none'; sandbox"}}):fail(404);
+  return row?new Response(new Uint8Array(row.jpeg),{headers:{'Content-Type':'image/jpeg','X-Content-Type-Options':'nosniff','Cache-Control':'public, max-age=86400','Content-Security-Policy':"default-src 'none'; sandbox"}}):fail(404);
  }
  if(!['PUT','DELETE'].includes(req.method))return fail(405);
  if(req.headers.get('Origin')!==u.origin)return fail(403);
