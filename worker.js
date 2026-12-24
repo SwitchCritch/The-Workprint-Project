@@ -12,7 +12,7 @@ const safeId=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{1,120}$/.test(s);
 const cookie=(v,age=604800)=>'wp_session='+v+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age='+age;
 const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const schema=['CREATE TABLE IF NOT EXISTS catalogue_edits (id TEXT PRIMARY KEY, data TEXT, deleted INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL)','CREATE TABLE IF NOT EXISTS catalogue_member_settings (uid TEXT PRIMARY KEY, daily_limit INTEGER NOT NULL DEFAULT 3, last_login INTEGER)','CREATE TABLE IF NOT EXISTS catalogue_download_history (id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL, film TEXT NOT NULL, requested INTEGER NOT NULL)','CREATE TABLE IF NOT EXISTS catalogue_users (id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, salt TEXT NOT NULL, password TEXT NOT NULL, created INTEGER NOT NULL)','CREATE TABLE IF NOT EXISTS catalogue_sessions (token TEXT PRIMARY KEY, uid TEXT NOT NULL, expires INTEGER NOT NULL)','CREATE TABLE IF NOT EXISTS catalogue_links (film TEXT PRIMARY KEY, url TEXT NOT NULL)','CREATE TABLE IF NOT EXISTS catalogue_usage (uid TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(uid,day))','CREATE TABLE IF NOT EXISTS catalogue_attempts (ip TEXT NOT NULL, window INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(ip,window))','CREATE TABLE IF NOT EXISTS catalogue_mirrors (film TEXT NOT NULL,url TEXT NOT NULL,PRIMARY KEY(film,url))'];
-const page=(body,status=200,headers={})=>new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>The Workprint Project | Account</title><link rel="stylesheet" href="/style.css?v=rental1"><body><header class="mast"><div class="wrap"><a class="brand" href="/#home"><svg viewBox="0 0 88 44" width="68" aria-hidden="true"><path fill="#3fffd0" d="M10 9h24l-2 6H8z"/><path fill="#ff58c5" d="M7 18h24l-2 6H5z"/><path fill="#ffae48" d="M4 27h24l-2 6H2z"/><g fill="none" stroke="currentColor" stroke-width="3" transform="skewX(-14) translate(39 3)"><rect width="46" height="37" rx="3"/><rect x="7" y="10" width="32" height="16" rx="8"/><circle cx="15" cy="18" r="4"/><circle cx="31" cy="18" r="4"/></g></svg>The Workprint Project</a><nav aria-label="Main navigation"><a href="/#home">Home</a><a href="/#browse">Browse Collection</a><a href="/#news">News</a><a href="/lounge">The Lounge</a><a href="/account">Log in</a></nav></div></header><main class="account"><a href="/#browse">← Back to collection</a>'+body+'</main></html>',{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",...headers}});
+const page=(body,status=200,headers={})=>new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>The Workprint Project | Account</title><link rel="stylesheet" href="/style.css?v=shots1"><body><header class="mast"><div class="wrap"><a class="brand" href="/#home"><svg viewBox="0 0 88 44" width="68" aria-hidden="true"><path fill="#3fffd0" d="M10 9h24l-2 6H8z"/><path fill="#ff58c5" d="M7 18h24l-2 6H5z"/><path fill="#ffae48" d="M4 27h24l-2 6H2z"/><g fill="none" stroke="currentColor" stroke-width="3" transform="skewX(-14) translate(39 3)"><rect width="46" height="37" rx="3"/><rect x="7" y="10" width="32" height="16" rx="8"/><circle cx="15" cy="18" r="4"/><circle cx="31" cy="18" r="4"/></g></svg>The Workprint Project</a><nav aria-label="Main navigation"><a href="/#home">Home</a><a href="/#browse">Browse Collection</a><a href="/#news">News</a><a href="/lounge">The Lounge</a><a href="/account">Log in</a></nav></div></header><main class="account"><a href="/#browse">← Back to collection</a>'+body+'</main></html>',{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",...headers}});
 const redirect=(to,headers={})=>new Response(null,{status:303,headers:{Location:to,'Cache-Control':'no-store','Referrer-Policy':'no-referrer',...headers}});
 const form=(action,body)=>'<form method="post" action="/account"><input type="hidden" name="action" value="'+action+'">'+body+'</form>';
 const hidden=(f)=>'<input type="hidden" name="film" value="'+esc(f||'')+'">';
@@ -36,6 +36,7 @@ function mirrorJobs(env,film,urls,existing){const jobs=[];const known=new Set(ex
 
 function movieForm(f={},canLinks=false,linked=new Map(),fromFilm=false){
  let body='<h2>'+(f.id?'Edit movie':'Add movie')+'</h2><p><a href="/account?manage=1">Back to movie management</a></p>';
+ if(f.id)body+='<section class="post" id="shot-editor" data-film="'+esc(f.id)+'"><h3>Screenshots</h3><p>Add up to 12 images to this movie. JPG, PNG or WebP, up to 15 MB each. Screenshots are published separately from movie details.</p><div class="shot-grid" id="published"></div><label>Choose screenshots<input type="file" multiple accept="image/jpeg,image/png,image/webp" id="shot-files" disabled></label><div class="shot-grid" id="queued"></div><p role="status" id="shot-status">Loading screenshots…</p><button type="button" id="publish-shots" disabled>Upload screenshots</button></section><script src="/screenshot-editor.js" defer></script>';
  let fields='<input type="hidden" name="movie_id" value="'+esc(f.id||'')+'">';
  if(fromFilm&&f.id){
   body+='<p><a href="/#film/'+encodeURIComponent(f.id)+'">Cancel and return to movie</a></p>';
@@ -322,6 +323,7 @@ async function recover(db,req,user,d,action){
 }
 
 export default {async fetch(req,env){const u=new URL(req.url);
+if(u.pathname==='/movie-screenshots')return screenshots(req,env,u);
 if(u.pathname==='/film-cover')return filmCover(req,env,u);
 if(u.pathname==='/movie-covers')return posters(req,env,{session,collection,page});
 if(req.method==='GET'&&u.pathname==='/account'&&u.searchParams.has('can_edit')){
@@ -405,7 +407,7 @@ if(user.uid==='admin'&&u.searchParams.has('bulk')){return page(scanForm(u.search
 if((access.has('add')||access.has('edit')||access.has('request_delete'))&&(u.searchParams.has('manage')||u.searchParams.has('movie')||u.searchParams.has('remove_movie'))){
  const list=await collection(env,req),movie=u.searchParams.get('movie'),remove=u.searchParams.get('remove_movie');
  if(remove){const f=list.find(x=>x.id===remove);if(!f)return page('Movie not found.',404);if(!access.admin)return access.has('request_delete')?page(requestDeleteForm('movie',f.id,f.title)):page('Permission required.',403);return page('<h2>Remove movie</h2><p>Remove '+esc(f.title)+' from the public catalogue? Existing download links will no longer be accessible through this site.</p>'+form('delete-movie','<input type="hidden" name="movie_id" value="'+esc(f.id)+'"><label><input type="checkbox" name="confirm" value="yes" required> Confirm removal</label>'+submit('Remove movie'))+'<p><a href="/account?manage=1">Cancel</a></p>')}
- if(movie){if(!access.has(movie==='new'?'add':'edit'))return page('Permission required.',403);const f=movie==='new'?{}:list.find(x=>x.id===movie);if(!f)return page('Movie not found.',404);const canLinks=access.has('links');const linked=new Map();if(canLinks&&f.id){for(const id of [f.id,...(f.discs||[]).map(d=>f.id+'--'+d.id)]){const urls=await downloadOptions(env,id);if(urls.length)linked.set(id,urls)}}if(movie==='new'&&!canLinks)return page('Adding a film now requires download-link management permission. Ask the administrator to enable it.',403);return page(movieForm(f,canLinks,linked,u.searchParams.get('from_film')==='1'),200,{'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"})}
+ if(movie){if(!access.has(movie==='new'?'add':'edit'))return page('Permission required.',403);const f=movie==='new'?{}:list.find(x=>x.id===movie);if(!f)return page('Movie not found.',404);const canLinks=access.has('links');const linked=new Map();if(canLinks&&f.id){for(const id of [f.id,...(f.discs||[]).map(d=>f.id+'--'+d.id)]){const urls=await downloadOptions(env,id);if(urls.length)linked.set(id,urls)}}if(movie==='new'&&!canLinks)return page('Adding a film now requires download-link management permission. Ask the administrator to enable it.',403);return page(movieForm(f,canLinks,linked,u.searchParams.get('from_film')==='1'),200,{'Content-Security-Policy':"default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' blob:; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"})}
  return page(manageMovies(list,u));
  }
 if(access.admin||access.moderator){
@@ -422,6 +424,42 @@ if(access.moderator&&!selected)return page(await staffDashboard(env,user,access,
 
 
 // Public previews contain only a JPEG. Video ranges are restricted to the administrator.
+const shotSchema='CREATE TABLE IF NOT EXISTS movie_screenshots (film TEXT NOT NULL, token TEXT NOT NULL, jpeg BLOB NOT NULL, PRIMARY KEY(film,token))';
+async function screenshots(req,env,u){
+ const film=u.searchParams.get('id'),token=u.searchParams.get('shot'),db=env.DB;
+ const fail=status=>new Response(null,{status,headers:{'Cache-Control':'no-store'}});
+ if(!safeId(film)||(token!==null&&!safeId(token)))return fail(400);
+ const read=req.method==='GET';
+ if(!read){
+  if(!(req.method==='POST'&&!token||req.method==='DELETE'&&token))return fail(405);
+  if(req.headers.get('Origin')!==u.origin)return fail(403);
+  const access=await staffAccess(env,await session(env,req));
+  if(!access.has('edit'))return fail(403);
+ }
+ await db.prepare(shotSchema).run();
+ if(read&&token){
+  const row=await db.prepare('SELECT jpeg FROM movie_screenshots WHERE film=? AND token=?').bind(film,token).first();
+  return row?new Response(new Uint8Array(row.jpeg),{headers:{'Content-Type':'image/jpeg','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox",'Cache-Control':'private, no-cache'}}):fail(404);
+ }
+ if(read){
+  const {results}=await db.prepare('SELECT token FROM movie_screenshots WHERE film=? ORDER BY rowid').bind(film).all();
+  return Response.json(results.map(r=>r.token),{headers:{'Cache-Control':'no-store'}});
+ }
+ if(!(await collection(env,req)).some(f=>f.id===film))return fail(404);
+ if(req.method==='DELETE'){
+  await db.prepare('DELETE FROM movie_screenshots WHERE film=? AND token=?').bind(film,token).run();
+  return new Response(null,{status:204});
+ }
+ if(req.headers.get('Content-Type')!=='image/jpeg')return fail(415);
+ const size=Number(req.headers.get('Content-Length'));
+ if(!size||size>1048576)return fail(413);
+ const bytes=new Uint8Array(await req.arrayBuffer());
+ if(bytes.length!==size||size<32||bytes[0]!==255||bytes[1]!==216||bytes[2]!==255||bytes.at(-2)!==255||bytes.at(-1)!==217)return fail(400);
+ const key=crypto.randomUUID();
+ const result=await db.prepare('INSERT INTO movie_screenshots(film,token,jpeg) SELECT ?,?,? WHERE (SELECT count(*) FROM movie_screenshots WHERE film=?)<12').bind(film,key,bytes.buffer,film).run();
+ if(!result.meta.changes)return fail(409);
+ return Response.json(key,{status:201});
+}
 async function stills(req,env,u){
  const db=env.DB, id=u.searchParams.get('id'), action=u.searchParams.get('action');
  const fail=status=>new Response(null,{status,headers:{'Cache-Control':'no-store'}});

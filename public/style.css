@@ -211,3 +211,11 @@ footer nav{margin-bottom:1rem}
  .catalogue-table :is(th,td){padding:8px 5px;font-size:.8rem;min-width:0}
  .catalogue-table .download-button{padding:.5em}
 }
+
+.shot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;margin:1rem 0;align-items:center}
+.shot-grid img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;border-radius:9px;background:#070612}
+#shot-editor .shot-grid img{height:150px;margin-bottom:.45rem}
+#shot-editor .shot-grid button{font-size:.85rem;padding:.4rem .8rem}
+#shot-editor input{max-width:100%}
+#shot-editor :disabled{opacity:.55;cursor:default}
+#shot-status{color:var(--mint)}

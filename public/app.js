@@ -163,6 +163,23 @@ function filmNotes(text){
  }
  return article;
 }
+async function loadScreenshots(section,f){
+ const base='/movie-screenshots?id='+encodeURIComponent(f.id);
+ try{
+  const r=await fetch(base);
+  if(!r.ok)throw Error();
+  const keys=await r.json();
+  if(!keys.length){section.remove();return}
+  const grid=node('div',undefined,'shot-grid');
+  for(const [i,key] of keys.entries()){
+   const src=base+'&shot='+encodeURIComponent(key);
+   const a=link('',src,'preview'),image=node('img');
+   image.alt=f.title+' screenshot '+(i+1);image.loading='lazy';image.src=src;
+   a.target='_blank';a.rel='noopener';a.append(image);grid.append(a);
+  }
+  section.append(node('h2','Screenshots'),grid);section.hidden=false;
+ }catch{section.remove()}
+}
 function filmStills(f,part){
  const id=part?f.id+'--'+part.id:f.id;
  const section=node('section',undefined,'stills');
@@ -242,6 +259,7 @@ function detail(id){
    el.append(item);
   }
  }
+ const gallery=node('section',undefined,'stills');gallery.hidden=true;el.append(gallery);loadScreenshots(gallery,f);
  for(const part of (discs?f.discs:[null]))el.append(filmStills(f,part));
  const notes=filmNotes(f.notes);
  if(f.noteSource?.startsWith('https://')){
