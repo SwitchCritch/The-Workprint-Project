@@ -273,12 +273,12 @@ async function recover(db,req,user,d,action){
   const uid=String(d.get('uid')||'');
   const code=random().slice(0,32);
   const [issued]=await db.batch([
-   db.prepare("INSERT OR REPLACE INTO reset_codes SELECT id,'email',?,? FROM catalogue_users JOIN reset_queue ON uid=id WHERE id=? AND id!='admin' RETURNING uid").bind(await hash(code),now+3600000,uid),
+   db.prepare("INSERT OR REPLACE INTO reset_codes SELECT id,'email',?,? FROM catalogue_users JOIN reset_queue ON uid=id WHERE id=? AND id!='admin' RETURNING uid").bind(await hash(code),now+3*86400000,uid),
    db.prepare('DELETE FROM reset_queue WHERE uid=?').bind(uid)
   ]);
   if(!issued.results.length)return page('This request is no longer pending.'+accountLink,409);
   const row=await db.prepare('SELECT email FROM catalogue_users WHERE id=?').bind(uid).first();
-  return page('<h2>Email this code</h2><p>Send only to <strong>'+esc(row.email)+'</strong>. No email has been sent yet.</p><blockquote>Your Workprint Project code is <code>'+code+'</code>. It expires in one hour. Enter it at https://theworkprintproject.com/account?reset=1 to choose a new password. If you did not request this, ignore this email.</blockquote><a href="/account?resets=1">More requests</a>'+accountLink)
+  return page('<h2>Email this code</h2><p>Send only to <strong>'+esc(row.email)+'</strong>. No email has been sent yet.</p><blockquote>Your Workprint Project code is <code>'+code+'</code>. It expires 3 days (72 hours) after issue. Enter it at https://theworkprintproject.com/account?reset=1 to choose a new password. If you did not request this, ignore this email.</blockquote><a href="/account?resets=1">More requests</a>'+accountLink)
  }
  const bucket='recovery:'+ (req.headers.get('CF-Connecting-IP')||'unknown');
  const rate=await db.prepare('INSERT INTO catalogue_attempts VALUES(?,?,1) ON CONFLICT(ip,window) DO UPDATE SET count=count+1 WHERE count<12 RETURNING count').bind(bucket,Math.floor(now/900000)).first();
